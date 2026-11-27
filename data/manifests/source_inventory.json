@@ -1,0 +1,13 @@
+{
+  "note": "SHA-256 of authoritative inputs recorded in Phase 0/1; tests/test_source_inventory.py verifies them.",
+  "files": {
+    "docs/sources/experiment_pipeline.md": "41556b504efe93ac46cb01a99455980df1ff4de0afd61fe7019bfa2d2ba1c244",
+    "docs/sources/fig1_overview.svg": "c39cbf0d92e348dafe2de2e15a028b59835957919a1dbd07dbdd7be9d2f8b8d2",
+    "docs/sources/fig2_system_threat.svg": "55b65f03a9f4601012db5ae340780b468d5a05d2ab86c126eaee6c4efbb252ea",
+    "docs/sources/fig3_inside_agent.svg": "debdbbc22379270964d2cda0fb6033ea97492a47258da73359d81aafbe6880b9",
+    "docs/sources/Problem Validation Form - Newest.docx": "684af40a95196bccfe28fc49ee5f3554803966d3f43afb63b63909cb39f88ee1",
+    "data/agriedge_benchmark.parquet": "edc62708ad8f719970082f84f8702b9d89562d387bf7c889a9259d963830c0fd",
+    "Preliminary Experiments/drop_list.py": "b97c411b961b0c479acd8f4a0063ef045bfb1ab736e9b72d15e232d668345ac5",
+    "Preliminary Experiments/agriedge_preprocessing.ipynb": "87bf0307ea480758ca3f7899491fa4b5c9c49b4109384cb022e8dba189a7655b"
+  }
+}

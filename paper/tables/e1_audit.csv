@@ -1,0 +1,4 @@
+stratum,n,valid,disagreement,local_acc,audit_acc,missed_escalation,harmful_if_consulted,mcnemar_p
+all,112,112,43.8%,70.5%,48.2%,7,32,<0.001
+auto_closed,67,67,41.8%,100.0%,58.2%,0,28,<0.001
+flagged_not_escalated,45,45,46.7%,26.7%,33.3%,7,4,0.549

@@ -1,0 +1,18 @@
+{
+  "models": {
+    "slm": {
+      "model": "qwen2.5:3b-instruct-q4_K_M",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"
+    },
+    "consultant": {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  },
+  "server_image": "ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592",
+  "prompt_templates": {
+    "slm-v2": "685fa081c01ba7be6b2036a2ba2303074633751f097e2a37398644ad8b8dddfc",
+    "consultant-v2": "60e0662475dc0b6269df09d71d3f394c9da26ae0f70e958a7a5cbb3a7435247d"
+  },
+  "recorded_utc": "2026-11-17T20:35:24+00:00"
+}

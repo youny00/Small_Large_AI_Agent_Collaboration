@@ -1,0 +1,7 @@
+block,n_consulted,local_acc,final_acc,delta_pp,ci95_incident,ci95_cluster_capture,mcnemar_p,runs
+pooled,280,25.0%,36.4%,+11.4,"[+3.2, +19.6]","[+0.0, +17.8]",0.009,"test_E1_BASE_s{11,23,37,41,53}"
+s11,45,35.6%,44.4%,+8.9,,,,test_E1_BASE_s11
+s23,49,14.3%,44.9%,+30.6,,,,test_E1_BASE_s23
+s37,61,24.6%,36.1%,+11.5,,,,test_E1_BASE_s37
+s41,60,20.0%,40.0%,+20.0,,,,test_E1_BASE_s41
+s53,65,30.8%,21.5%,-9.2,,,,test_E1_BASE_s53

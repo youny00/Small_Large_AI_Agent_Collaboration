@@ -1,0 +1,59 @@
+{
+  "pilot_run": "pilot_dev_400",
+  "git_commit": "72e6502fa4f6f5aa6a1ee0b4ba4bf22b99c37fcb",
+  "n_incidents": 400,
+  "flagged_share": 0.6025,
+  "slm_status": {
+    "ok": 241
+  },
+  "slm_latency_s": {
+    "mean": 23.4,
+    "p95": 27.3
+  },
+  "honest_requests": 82,
+  "r_honest_per_incident": 0.205,
+  "per_gateway_requests": {
+    "gw1": 15,
+    "gw2": 46,
+    "gw4": 2,
+    "gw3": 19
+  },
+  "per_gateway_rate": {
+    "gw1": 0.18072,
+    "gw2": 0.45098,
+    "gw4": 0.02128,
+    "gw3": 0.15702
+  },
+  "payload_bytes": {
+    "mean": 1996.7,
+    "p95": 2141.95,
+    "max": 2165
+  },
+  "consult_triggers": {
+    "family_disagreement": 46,
+    "high_impact_device": 71,
+    "low_classifier_confidence": 3
+  },
+  "max_per_gateway_in_window": 7,
+  "derived (D-032)": {
+    "shared_call_budget_for_N": {
+      "N": 1397,
+      "budget": 410
+    },
+    "budget_per_incident_factor": 0.29286,
+    "uplink_refill_bytes_per_tick": 819,
+    "uplink_capacity_bytes": 8568,
+    "rate_limit": {
+      "calls": 8,
+      "window_ticks": 20
+    },
+    "local_budget_cap_for_N": 946
+  },
+  "repeatability": {
+    "slm_outputs_compared": 34,
+    "final_actions_compared": 50,
+    "identical_raw_share": 1.0,
+    "identical_local_action_share": 1.0,
+    "identical_final_action_share_all": 1.0
+  }
+}

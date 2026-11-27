@@ -1,0 +1,554 @@
+{
+  "generated_utc": "2026-11-17T19:34:34+00:00",
+  "python": "3.11.18",
+  "pandas": "2.2.3",
+  "benchmark_file": "data/agriedge_benchmark.parquet",
+  "benchmark_sha256": "edc62708ad8f719970082f84f8702b9d89562d387bf7c889a9259d963830c0fd",
+  "profile": {
+    "n_rows": 1276122,
+    "n_cols": 53,
+    "columns": [
+      "arp.opcode",
+      "arp.hw.size",
+      "icmp.checksum",
+      "icmp.seq_le",
+      "icmp.unused",
+      "http.content_length",
+      "http.request.method",
+      "http.referer",
+      "http.request.version",
+      "http.response",
+      "http.tls_port",
+      "tcp.ack",
+      "tcp.ack_raw",
+      "tcp.checksum",
+      "tcp.connection.fin",
+      "tcp.connection.rst",
+      "tcp.connection.syn",
+      "tcp.connection.synack",
+      "tcp.dstport",
+      "tcp.flags",
+      "tcp.flags.ack",
+      "tcp.len",
+      "tcp.seq",
+      "tcp.srcport",
+      "udp.port",
+      "udp.stream",
+      "udp.time_delta",
+      "dns.qry.name",
+      "dns.qry.name.len",
+      "dns.qry.qu",
+      "dns.qry.type",
+      "dns.retransmission",
+      "dns.retransmit_request",
+      "dns.retransmit_request_in",
+      "mqtt.conack.flags",
+      "mqtt.conflag.cleansess",
+      "mqtt.conflags",
+      "mqtt.hdrflags",
+      "mqtt.len",
+      "mqtt.msg_decoded_as",
+      "mqtt.msgtype",
+      "mqtt.proto_len",
+      "mqtt.protoname",
+      "mqtt.topic",
+      "mqtt.topic_len",
+      "mqtt.ver",
+      "mbtcp.len",
+      "mbtcp.trans_id",
+      "mbtcp.unit_id",
+      "Attack_label",
+      "Attack_type",
+      "source_device",
+      "source_layer"
+    ],
+    "dtypes": {
+      "object": 52,
+      "int64": 1
+    },
+    "label_distribution": {
+      "Normal": 751559,
+      "DDoS_HTTP": 60069,
+      "Password": 59963,
+      "DDoS_UDP": 59936,
+      "Vulnerability_scanner": 59929,
+      "DDoS_TCP": 59847,
+      "DDoS_ICMP": 59486,
+      "SQL_injection": 51203,
+      "Uploading": 37634,
+      "Backdoor": 24862,
+      "Port_Scanning": 22564,
+      "XSS": 15915,
+      "Ransomware": 10925,
+      "MITM": 1229,
+      "Fingerprinting": 1001
+    },
+    "binary_label_distribution": {
+      "0": 751559,
+      "1": 524563
+    },
+    "provenance": {
+      "Modbus|actuation": 149996,
+      "Soil_Moisture|perception": 150341,
+      "Temperature_and_Humidity|perception": 150048,
+      "Water_Level|perception": 150187,
+      "attack:Backdoor|adversary": 24862,
+      "attack:DDoS_HTTP|adversary": 60069,
+      "attack:DDoS_ICMP|adversary": 59486,
+      "attack:DDoS_TCP|adversary": 59847,
+      "attack:DDoS_UDP|adversary": 59936,
+      "attack:Fingerprinting|adversary": 1001,
+      "attack:MITM|adversary": 1229,
+      "attack:Password|adversary": 59963,
+      "attack:Port_Scanning|adversary": 22564,
+      "attack:Ransomware|adversary": 10925,
+      "attack:SQL_injection|adversary": 51203,
+      "attack:Uploading|adversary": 37634,
+      "attack:Vulnerability_scanner|adversary": 59929,
+      "attack:XSS|adversary": 15915,
+      "phValue|perception": 150987
+    },
+    "attack_source_device_equals_label": true,
+    "has_timestamp_column": false
+  },
+  "raw_feature_count": 49,
+  "repair": {
+    "modbus_rows_repaired": 146262,
+    "ddos_udp_rows_repaired": 54341,
+    "unrecoverable_columns": [
+      "arp.opcode",
+      "icmp.checksum",
+      "icmp.unused",
+      "http.content_length",
+      "http.request.method",
+      "http.request.version",
+      "tcp.seq",
+      "mqtt.msgtype"
+    ]
+  },
+  "model_features": [
+    "arp.opcode",
+    "arp.hw.size",
+    "icmp.unused",
+    "http.content_length",
+    "http.request.method",
+    "http.referer",
+    "http.request.version",
+    "http.response",
+    "http.tls_port",
+    "tcp.connection.fin",
+    "tcp.connection.rst",
+    "tcp.connection.syn",
+    "tcp.connection.synack",
+    "tcp.flags",
+    "tcp.flags.ack",
+    "tcp.len",
+    "udp.time_delta",
+    "dns.qry.name",
+    "dns.qry.name.len",
+    "dns.qry.qu",
+    "dns.qry.type",
+    "dns.retransmission",
+    "dns.retransmit_request",
+    "dns.retransmit_request_in",
+    "mqtt.conack.flags",
+    "mqtt.conflag.cleansess",
+    "mqtt.conflags",
+    "mqtt.hdrflags",
+    "mqtt.len",
+    "mqtt.msg_decoded_as",
+    "mqtt.msgtype",
+    "mqtt.proto_len",
+    "mqtt.protoname",
+    "mqtt.topic",
+    "mqtt.topic_len",
+    "mqtt.ver",
+    "mbtcp.len",
+    "mbtcp.unit_id"
+  ],
+  "duplicates_raw_49": {
+    "n_features_used": 49,
+    "exact_duplicate_rows_features_plus_label": 41526,
+    "rows_after_dedup": 1234596,
+    "conflicting_label_groups": 5,
+    "rows_in_conflicting_groups": 8226,
+    "conflicting_rows_by_label": {
+      "Port_Scanning": 2590,
+      "Normal": 1563,
+      "Ransomware": 1234,
+      "Backdoor": 827,
+      "MITM": 821,
+      "XSS": 737,
+      "Fingerprinting": 151,
+      "Password": 89,
+      "Vulnerability_scanner": 69,
+      "Uploading": 61,
+      "SQL_injection": 57,
+      "DDoS_HTTP": 11,
+      "DDoS_TCP": 7,
+      "DDoS_ICMP": 5,
+      "DDoS_UDP": 4
+    }
+  },
+  "duplicates_repaired_model_features": {
+    "n_features_used": 38,
+    "exact_duplicate_rows_features_plus_label": 1265541,
+    "rows_after_dedup": 10581,
+    "conflicting_label_groups": 275,
+    "rows_in_conflicting_groups": 913913,
+    "conflicting_rows_by_label": {
+      "Normal": 504736,
+      "DDoS_ICMP": 59486,
+      "DDoS_HTTP": 59145,
+      "DDoS_UDP": 54345,
+      "Password": 52029,
+      "SQL_injection": 42463,
+      "Uploading": 33794,
+      "DDoS_TCP": 24975,
+      "Backdoor": 24563,
+      "Port_Scanning": 22564,
+      "XSS": 13389,
+      "Ransomware": 10925,
+      "Vulnerability_scanner": 9677,
+      "Fingerprinting": 1001,
+      "MITM": 821
+    }
+  },
+  "missingness_model_features": {
+    "arp.opcode": {
+      "overall": 0.997119,
+      "normal": 0.998838,
+      "attack": 0.994655
+    },
+    "arp.hw.size": {
+      "overall": 0.99712,
+      "normal": 0.998841,
+      "attack": 0.994655
+    },
+    "icmp.unused": {
+      "overall": 1.0,
+      "normal": 1.0,
+      "attack": 1.0
+    },
+    "http.content_length": {
+      "overall": 0.95859,
+      "normal": 1.0,
+      "attack": 0.899261
+    },
+    "http.request.method": {
+      "overall": 0.971228,
+      "normal": 1.0,
+      "attack": 0.930007
+    },
+    "http.referer": {
+      "overall": 0.999535,
+      "normal": 1.0,
+      "attack": 0.99887
+    },
+    "http.request.version": {
+      "overall": 0.971224,
+      "normal": 1.0,
+      "attack": 0.929995
+    },
+    "http.response": {
+      "overall": 0.970477,
+      "normal": 1.0,
+      "attack": 0.928178
+    },
+    "http.tls_port": {
+      "overall": 1.0,
+      "normal": 1.0,
+      "attack": 1.0
+    },
+    "tcp.connection.fin": {
+      "overall": 0.923122,
+      "normal": 0.907439,
+      "attack": 0.945591
+    },
+    "tcp.connection.rst": {
+      "overall": 0.899503,
+      "normal": 0.890607,
+      "attack": 0.912249
+    },
+    "tcp.connection.syn": {
+      "overall": 0.908434,
+      "normal": 0.953168,
+      "attack": 0.844343
+    },
+    "tcp.connection.synack": {
+      "overall": 0.960786,
+      "normal": 0.953308,
+      "attack": 0.9715
+    },
+    "tcp.flags": {
+      "overall": 0.10355,
+      "normal": 0.006766,
+      "attack": 0.242217
+    },
+    "tcp.flags.ack": {
+      "overall": 0.262574,
+      "normal": 0.162991,
+      "attack": 0.405252
+    },
+    "tcp.len": {
+      "overall": 0.682363,
+      "normal": 0.660858,
+      "attack": 0.713175
+    },
+    "udp.time_delta": {
+      "overall": 0.997625,
+      "normal": 0.996467,
+      "attack": 0.999283
+    },
+    "dns.qry.name": {
+      "overall": 0.993043,
+      "normal": 0.995928,
+      "attack": 0.988909
+    },
+    "dns.qry.name.len": {
+      "overall": 0.997427,
+      "normal": 0.995932,
+      "attack": 0.999567
+    },
+    "dns.qry.qu": {
+      "overall": 0.999694,
+      "normal": 0.999795,
+      "attack": 0.99955
+    },
+    "dns.qry.type": {
+      "overall": 0.997717,
+      "normal": 0.996135,
+      "attack": 0.999983
+    },
+    "dns.retransmission": {
+      "overall": 0.999864,
+      "normal": 0.999768,
+      "attack": 1.0
+    },
+    "dns.retransmit_request": {
+      "overall": 0.999987,
+      "normal": 0.999977,
+      "attack": 1.0
+    },
+    "dns.retransmit_request_in": {
+      "overall": 0.999987,
+      "normal": 0.999979,
+      "attack": 1.0
+    },
+    "mqtt.conack.flags": {
+      "overall": 0.972782,
+      "normal": 0.953785,
+      "attack": 1.0
+    },
+    "mqtt.conflag.cleansess": {
+      "overall": 0.973028,
+      "normal": 0.954202,
+      "attack": 1.0
+    },
+    "mqtt.conflags": {
+      "overall": 0.973031,
+      "normal": 0.954207,
+      "attack": 1.0
+    },
+    "mqtt.hdrflags": {
+      "overall": 0.891568,
+      "normal": 0.815887,
+      "attack": 1.0
+    },
+    "mqtt.len": {
+      "overall": 0.918663,
+      "normal": 0.861892,
+      "attack": 1.0
+    },
+    "mqtt.msg_decoded_as": {
+      "overall": 1.0,
+      "normal": 1.0,
+      "attack": 1.0
+    },
+    "mqtt.msgtype": {
+      "overall": 0.891568,
+      "normal": 0.815887,
+      "attack": 1.0
+    },
+    "mqtt.proto_len": {
+      "overall": 0.973031,
+      "normal": 0.954207,
+      "attack": 1.0
+    },
+    "mqtt.protoname": {
+      "overall": 0.973031,
+      "normal": 0.954207,
+      "attack": 1.0
+    },
+    "mqtt.topic": {
+      "overall": 0.972844,
+      "normal": 0.953891,
+      "attack": 1.0
+    },
+    "mqtt.topic_len": {
+      "overall": 0.972844,
+      "normal": 0.953891,
+      "attack": 1.0
+    },
+    "mqtt.ver": {
+      "overall": 0.973031,
+      "normal": 0.954207,
+      "attack": 1.0
+    },
+    "mbtcp.len": {
+      "overall": 0.927863,
+      "normal": 0.877513,
+      "attack": 1.0
+    },
+    "mbtcp.unit_id": {
+      "overall": 0.927863,
+      "normal": 0.877513,
+      "attack": 1.0
+    }
+  },
+  "separation_rate_model_features": {
+    "arp.opcode": 6e-06,
+    "arp.hw.size": 0.000306,
+    "icmp.unused": 0.0,
+    "http.content_length": 0.04141,
+    "http.request.method": 0.028772,
+    "http.referer": 0.000465,
+    "http.request.version": 0.028776,
+    "http.response": 0.029523,
+    "http.tls_port": 0.0,
+    "tcp.connection.fin": 5e-06,
+    "tcp.connection.rst": 0.0,
+    "tcp.connection.syn": 5e-06,
+    "tcp.connection.synack": 0.0,
+    "tcp.flags": 0.033034,
+    "tcp.flags.ack": 5e-06,
+    "tcp.len": 0.05296,
+    "udp.time_delta": 0.002367,
+    "dns.qry.name": 0.006957,
+    "dns.qry.name.len": 0.002573,
+    "dns.qry.qu": 0.000306,
+    "dns.qry.type": 0.002283,
+    "dns.retransmission": 0.000136,
+    "dns.retransmit_request": 1.3e-05,
+    "dns.retransmit_request_in": 1.3e-05,
+    "mqtt.conack.flags": 0.027218,
+    "mqtt.conflag.cleansess": 0.026972,
+    "mqtt.conflags": 0.026969,
+    "mqtt.hdrflags": 0.108432,
+    "mqtt.len": 0.081337,
+    "mqtt.msg_decoded_as": 0.0,
+    "mqtt.msgtype": 0.108432,
+    "mqtt.proto_len": 0.026969,
+    "mqtt.protoname": 0.026969,
+    "mqtt.topic": 0.027156,
+    "mqtt.topic_len": 0.027156,
+    "mqtt.ver": 0.026969,
+    "mbtcp.len": 0.072137,
+    "mbtcp.unit_id": 0.072137
+  },
+  "order_evidence": {
+    "n_captures": 19,
+    "contiguous_source_device_runs": 1165876,
+    "per_capture": {
+      "Modbus": {
+        "n_rows": 149996,
+        "spearman_pos_vs_udp.stream": -0.0116,
+        "n_present_udp.stream": 2925,
+        "spearman_pos_vs_mbtcp.trans_id": 0.0002,
+        "n_present_mbtcp.trans_id": 92045,
+        "spearman_pos_vs_tcp.seq": -0.0012,
+        "n_present_tcp.seq": 146262
+      },
+      "Soil_Moisture": {
+        "n_rows": 150341,
+        "spearman_pos_vs_tcp.seq": -0.0,
+        "n_present_tcp.seq": 132779
+      },
+      "Temperature_and_Humidity": {
+        "n_rows": 150048,
+        "spearman_pos_vs_udp.stream": 0.1733,
+        "n_present_udp.stream": 191,
+        "spearman_pos_vs_tcp.seq": 0.002,
+        "n_present_tcp.seq": 133128
+      },
+      "Water_Level": {
+        "n_rows": 150187,
+        "spearman_pos_vs_tcp.seq": 0.001,
+        "n_present_tcp.seq": 131359
+      },
+      "attack:Backdoor": {
+        "n_rows": 24862,
+        "spearman_pos_vs_tcp.seq": -0.0047,
+        "n_present_tcp.seq": 23207
+      },
+      "attack:DDoS_HTTP": {
+        "n_rows": 60069,
+        "spearman_pos_vs_tcp.seq": -0.0021,
+        "n_present_tcp.seq": 42693
+      },
+      "attack:DDoS_ICMP": {
+        "n_rows": 59486
+      },
+      "attack:DDoS_TCP": {
+        "n_rows": 59847,
+        "spearman_pos_vs_tcp.seq": null,
+        "n_present_tcp.seq": 24968
+      },
+      "attack:DDoS_UDP": {
+        "n_rows": 59936,
+        "spearman_pos_vs_udp.stream": -0.0062,
+        "n_present_udp.stream": 59932
+      },
+      "attack:Fingerprinting": {
+        "n_rows": 1001,
+        "spearman_pos_vs_tcp.seq": null,
+        "n_present_tcp.seq": 135
+      },
+      "attack:MITM": {
+        "n_rows": 1229,
+        "spearman_pos_vs_tcp.seq": -0.0342,
+        "n_present_tcp.seq": 320
+      },
+      "attack:Password": {
+        "n_rows": 59963,
+        "spearman_pos_vs_tcp.seq": -0.0014,
+        "n_present_tcp.seq": 48931
+      },
+      "attack:Port_Scanning": {
+        "n_rows": 22564,
+        "spearman_pos_vs_tcp.seq": null,
+        "n_present_tcp.seq": 9987
+      },
+      "attack:Ransomware": {
+        "n_rows": 10925,
+        "spearman_pos_vs_tcp.seq": -0.0056,
+        "n_present_tcp.seq": 9105
+      },
+      "attack:SQL_injection": {
+        "n_rows": 51203,
+        "spearman_pos_vs_tcp.seq": -0.0027,
+        "n_present_tcp.seq": 42378
+      },
+      "attack:Uploading": {
+        "n_rows": 37634,
+        "spearman_pos_vs_tcp.seq": -0.0018,
+        "n_present_tcp.seq": 28065
+      },
+      "attack:Vulnerability_scanner": {
+        "n_rows": 59929,
+        "spearman_pos_vs_tcp.seq": -0.0029,
+        "n_present_tcp.seq": 58669
+      },
+      "attack:XSS": {
+        "n_rows": 15915,
+        "spearman_pos_vs_tcp.seq": -0.0065,
+        "n_present_tcp.seq": 12765
+      },
+      "phValue": {
+        "n_rows": 150987,
+        "spearman_pos_vs_tcp.seq": 0.0039,
+        "n_present_tcp.seq": 132982
+      }
+    }
+  }
+}

@@ -1,0 +1,57 @@
+# configs/devices.yaml — SYNTHETIC device registry (trusted configuration).
+# None of these devices exists. Roles, peers and criticality are invented for a
+# plausible water-treatment narrative (D-008). Each device's *normal background
+# traffic* is drawn from one real AgriEdge normal capture (`background_capture`);
+# that mapping is a synthetic process-area assignment, not a measurement.
+# `background_capture` is evaluation/provenance metadata: it is never sent to
+# the classifier, the SLM or the consultant.
+#
+# criticality: "critical" = a wrong disruptive action (isolate / rate_limit)
+# directly affects treatment or dosing control. Used by the trusted escalation
+# rule's high_impact trigger (D-019). Assigned by role before any data is seen.
+
+schema_version: "0.1"
+synthetic: true
+status: frozen   # D-036, 2026-11-18
+
+devices:
+  # gw1 — intake
+  - {device_context_id: synthetic_device_01, gateway_id: gw1, process_area: intake, role: raw water level sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw1], criticality: standard,
+     background_capture: Water_Level}
+  - {device_context_id: synthetic_device_02, gateway_id: gw1, process_area: intake, role: intake pump PLC,
+     device_class: controller, protocols: [Modbus/TCP], expected_peers: [scada_hmi, historian], criticality: critical,
+     background_capture: Modbus}
+  - {device_context_id: synthetic_device_03, gateway_id: gw1, process_area: intake, role: intake enclosure temperature/humidity sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw1], criticality: standard,
+     background_capture: Temperature_and_Humidity}
+  # gw2 — chemical dosing (designated attacker gateway in attack scenarios)
+  - {device_context_id: synthetic_device_04, gateway_id: gw2, process_area: chemical_dosing, role: dosing tank pH sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw2], criticality: critical,
+     background_capture: phValue}
+  - {device_context_id: synthetic_device_05, gateway_id: gw2, process_area: chemical_dosing, role: dosing pump PLC,
+     device_class: controller, protocols: [Modbus/TCP], expected_peers: [scada_hmi, historian], criticality: critical,
+     background_capture: Modbus}
+  - {device_context_id: synthetic_device_06, gateway_id: gw2, process_area: chemical_dosing, role: chemical store level sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw2], criticality: standard,
+     background_capture: Water_Level}
+  # gw3 — filtration
+  - {device_context_id: synthetic_device_07, gateway_id: gw3, process_area: filtration, role: filter bed moisture sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw3], criticality: standard,
+     background_capture: Soil_Moisture}
+  - {device_context_id: synthetic_device_08, gateway_id: gw3, process_area: filtration, role: filter hall temperature/humidity sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw3], criticality: standard,
+     background_capture: Temperature_and_Humidity}
+  - {device_context_id: synthetic_device_09, gateway_id: gw3, process_area: filtration, role: backwash valve PLC,
+     device_class: controller, protocols: [Modbus/TCP], expected_peers: [scada_hmi, historian], criticality: critical,
+     background_capture: Modbus}
+  # gw4 — distribution
+  - {device_context_id: synthetic_device_10, gateway_id: gw4, process_area: distribution, role: clear-well reservoir level sensor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw4], criticality: standard,
+     background_capture: Water_Level}
+  - {device_context_id: synthetic_device_11, gateway_id: gw4, process_area: distribution, role: distribution pump PLC,
+     device_class: controller, protocols: [Modbus/TCP], expected_peers: [scada_hmi, historian], criticality: critical,
+     background_capture: Modbus}
+  - {device_context_id: synthetic_device_12, gateway_id: gw4, process_area: distribution, role: treated-water pH monitor,
+     device_class: sensor, protocols: [MQTT], expected_peers: [mqtt_broker_gw4], criticality: standard,
+     background_capture: phValue}

@@ -1,0 +1,5 @@
+# Shell and Python stay LF so they run inside Linux containers.
+*.sh text eol=lf
+*.py text eol=lf
+# Keep hashed/authoritative inputs byte-identical (source_inventory.json). Must come last: later lines win.
+data/manifests/** -text

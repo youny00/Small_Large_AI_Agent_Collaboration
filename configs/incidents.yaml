@@ -1,0 +1,28 @@
+# configs/incidents.yaml — synthetic incident-window design (D-022).
+# Fixed a priori on 2026-11-17, BEFORE any classifier exists or any test result
+# is seen; never tuned on outcomes. Changes after the freeze = dated amendment.
+
+schema_version: "0.1"
+status: frozen   # D-036, 2026-11-18
+seed: 20261117
+
+window:
+  packets_per_window: 16          # k: one incident = 16 packets observed on one device
+  attack_fraction: {min: 0.2, max: 1.0}   # attack windows: n_attack = clip(round(U(min,max)*k), 1, k)
+  packet_order: shuffled          # attack packets interleaved with background (row order carries no time anyway)
+
+mix:
+  normal_share: 0.40              # share of all-background windows (negative controls)
+  attack_class_weights: uniform   # balanced over the 14 attack classes; small pools cap out (counted)
+
+cohorts:                          # cohort -> split it draws packets from
+  fewshot: {split: train, n_incidents: 300}        # in-prompt examples / prompt development only
+  dev: {split: validation, n_incidents: 1500}      # pilot, threshold tuning, window calibration
+  test: {split: test, n_incidents: 1500}           # held-out evaluation; untouched until freeze
+
+history:
+  max_prior_refs: 5               # prior incidents of the same device (strictly earlier ticks)
+
+ticks:
+  kind: logical                   # synthetic logical time, NOT packet timestamps
+  one_incident_per_tick: true

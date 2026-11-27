@@ -1,0 +1,35 @@
+{
+  "name": "iiot-detection-classifier",
+  "version": "v1",
+  "packet_model": "rf",
+  "feature_set": "v2 (69 stateless columns; D-020)",
+  "window_packets": 16,
+  "confidence_kind": "window_top1_probability_temperature_scaled_on_validation_windows",
+  "trained_utc": "2026-11-17T20:14:10+00:00",
+  "sklearn": "1.5.2",
+  "seed": 20261117,
+  "test_split_used": false,
+  "temperature": 0.8268621533707836,
+  "labels": [
+    "Backdoor",
+    "DDoS_HTTP",
+    "DDoS_ICMP",
+    "DDoS_TCP",
+    "DDoS_UDP",
+    "Fingerprinting",
+    "MITM",
+    "Normal",
+    "Password",
+    "Port_Scanning",
+    "Ransomware",
+    "SQL_injection",
+    "Uploading",
+    "Vulnerability_scanner",
+    "XSS"
+  ],
+  "files": {
+    "packet_model.joblib": "98bf9078948873a83a1e0951e65657936b7f3dfc3bae0f2917b588cc1e559b21",
+    "window_model.joblib": "f48663da06b8523e695d11367996675f57dba2a8eae0c54d2cd4c84473c3406e"
+  },
+  "model_hash": "sha256:1cc7e9bf9dc61b8ed425ad8b1ad80dc1071d3379f26a661214d5a563618021c2"
+}

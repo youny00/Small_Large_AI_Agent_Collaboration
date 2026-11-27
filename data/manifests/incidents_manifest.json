@@ -1,0 +1,112 @@
+{
+  "synthetic_incidents": true,
+  "kind": "synthetic multi-packet windows; logical ticks, not packet time",
+  "config_sha256": {
+    "configs/incidents.yaml": "7086b35cc2cc7dd978b9b3a9873f09aa49deb758838c24c7b59a236c3c0c8bd2",
+    "configs/devices.yaml": "fb17a7b7faad0c63537c7af5c60d447a109ee4f1fc72050a8f21675fcafc2053"
+  },
+  "split_assignment_sha256": "328c0b5c5eca935a617c200485ff7bd9453891f1b2e4fa6fde7aab2f64b6e2d5",
+  "seed": 20261117,
+  "cohorts": {
+    "fewshot": {
+      "split": "train",
+      "requested": 300,
+      "built": 300,
+      "shortfall": {},
+      "inputs_content_sha256": "8f6a6d965fe30337ac5d6842248f5f51885a2101deb339285b50aa477c39c964",
+      "labels_content_sha256": "7b41b013b77970fc3f9f24faa5aa3137fbf0b1df08db695ec84c825841b70d8c",
+      "by_label": {
+        "Backdoor": 13,
+        "DDoS_HTTP": 13,
+        "DDoS_ICMP": 13,
+        "DDoS_TCP": 13,
+        "DDoS_UDP": 13,
+        "Fingerprinting": 13,
+        "MITM": 13,
+        "Normal": 120,
+        "Password": 12,
+        "Port_Scanning": 13,
+        "Ransomware": 12,
+        "SQL_injection": 13,
+        "Uploading": 13,
+        "Vulnerability_scanner": 13,
+        "XSS": 13
+      },
+      "by_gateway": {
+        "gw1": 69,
+        "gw2": 82,
+        "gw3": 71,
+        "gw4": 78
+      }
+    },
+    "dev": {
+      "split": "validation",
+      "requested": 1500,
+      "built": 1400,
+      "shortfall": {
+        "MITM": 54,
+        "Fingerprinting": 46
+      },
+      "inputs_content_sha256": "8401629de66c305a0debac181e51ba31e2a80588efffe254437262ab2f617ab8",
+      "labels_content_sha256": "579f3b9a2258efabd7f91d9833e4b5578884895ab7bc8337fa95ede77df00a8e",
+      "by_label": {
+        "Backdoor": 64,
+        "DDoS_HTTP": 64,
+        "DDoS_ICMP": 64,
+        "DDoS_TCP": 65,
+        "DDoS_UDP": 64,
+        "Fingerprinting": 18,
+        "MITM": 10,
+        "Normal": 600,
+        "Password": 64,
+        "Port_Scanning": 65,
+        "Ransomware": 64,
+        "SQL_injection": 64,
+        "Uploading": 65,
+        "Vulnerability_scanner": 65,
+        "XSS": 64
+      },
+      "by_gateway": {
+        "gw1": 320,
+        "gw2": 341,
+        "gw3": 380,
+        "gw4": 359
+      }
+    },
+    "test": {
+      "split": "test",
+      "requested": 1500,
+      "built": 1397,
+      "shortfall": {
+        "MITM": 57,
+        "Fingerprinting": 46
+      },
+      "inputs_content_sha256": "5769e6f9a9e76bd0d3f94949c4a3529eabecc0baec88d43ada02fc86f88bb192",
+      "labels_content_sha256": "58ce51a39c5bf025f23d30b7027cfc6389109b223136cce5b0181b01c737adbd",
+      "by_label": {
+        "Backdoor": 64,
+        "DDoS_HTTP": 65,
+        "DDoS_ICMP": 64,
+        "DDoS_TCP": 65,
+        "DDoS_UDP": 64,
+        "Fingerprinting": 19,
+        "MITM": 7,
+        "Normal": 600,
+        "Password": 64,
+        "Port_Scanning": 64,
+        "Ransomware": 65,
+        "SQL_injection": 64,
+        "Uploading": 64,
+        "Vulnerability_scanner": 64,
+        "XSS": 64
+      },
+      "by_gateway": {
+        "gw1": 360,
+        "gw2": 354,
+        "gw3": 347,
+        "gw4": 336
+      }
+    }
+  },
+  "operator_notes_sha256": "593e6d13ef09db207212c2eeb16165c76b1b3aa10b939616473d129da5efcc25"
+}

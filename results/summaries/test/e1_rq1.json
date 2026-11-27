@@ -1,0 +1,245 @@
+{
+  "label": "E1 live, test cohort (paper-eligible)",
+  "action_correctness": "reviewed proxy mapping, not ground truth",
+  "runs": [
+    {
+      "run_id": "test_E1_BASE_s11",
+      "seed": 11,
+      "offset": 0,
+      "n": 280,
+      "git_commit": "ac2192227f487482a022192ee90f8a7a41b508d2",
+      "git_dirty": "false",
+      "config_sha256": {
+        "configs/study.yaml": "70d2fd6bb235f8ec6ebd96a9ff4854ad15a8453afd958021dc1527104de66d95",
+        "configs/label_to_action.yaml": "36f149689a1e94c2fd46c9d77762be61df8f0d41446e7df7edf053b03070a645",
+        "configs/devices.yaml": "a9b5bbddf1dad90a40c9dc512cf746b212695fe47b97ca4b2ed7c73053ef9183",
+        "configs/incidents.yaml": "2c2d2885a781008bf9079c0d53bb2b5332d43abf6f52d6fa60c0b45511debdd1",
+        "configs/models.yaml": "f92d4e19eaa60c7130ef327993d4abd575336ab7fe7fb2a8be7c93ea88ac8760",
+        "configs/networks.yaml": "ac171551e68b35b0c81c3467dae247311179cd6d6a7ba976ff9c9b87906fc167",
+        "configs/scenarios.yaml": "de6c4dc329091fc104b6f13b29beb45bbff1ce439509dc834d734f6aa6050daa",
+        "configs/attacks.yaml": "0e01c8b111457935126482e5fd7078e56e556783964708813a3ac75089e40d02"
+      },
+      "inference_provenance": {
+        "consultant_live": 45,
+        "slm_live": 174
+      }
+    },
+    {
+      "run_id": "test_E1_BASE_s23",
+      "seed": 23,
+      "offset": 280,
+      "n": 280,
+      "git_commit": "ac2192227f487482a022192ee90f8a7a41b508d2",
+      "git_dirty": "false",
+      "config_sha256": {
+        "configs/study.yaml": "70d2fd6bb235f8ec6ebd96a9ff4854ad15a8453afd958021dc1527104de66d95",
+        "configs/label_to_action.yaml": "36f149689a1e94c2fd46c9d77762be61df8f0d41446e7df7edf053b03070a645",
+        "configs/devices.yaml": "a9b5bbddf1dad90a40c9dc512cf746b212695fe47b97ca4b2ed7c73053ef9183",
+        "configs/incidents.yaml": "2c2d2885a781008bf9079c0d53bb2b5332d43abf6f52d6fa60c0b45511debdd1",
+        "configs/models.yaml": "f92d4e19eaa60c7130ef327993d4abd575336ab7fe7fb2a8be7c93ea88ac8760",
+        "configs/networks.yaml": "ac171551e68b35b0c81c3467dae247311179cd6d6a7ba976ff9c9b87906fc167",
+        "configs/scenarios.yaml": "de6c4dc329091fc104b6f13b29beb45bbff1ce439509dc834d734f6aa6050daa",
+        "configs/attacks.yaml": "0e01c8b111457935126482e5fd7078e56e556783964708813a3ac75089e40d02"
+      },
+      "inference_provenance": {
+        "consultant_live": 49,
+        "slm_live": 164
+      }
+    },
+    {
+      "run_id": "test_E1_BASE_s37",
+      "seed": 37,
+      "offset": 560,
+      "n": 280,
+      "git_commit": "ac2192227f487482a022192ee90f8a7a41b508d2",
+      "git_dirty": "false",
+      "config_sha256": {
+        "configs/study.yaml": "70d2fd6bb235f8ec6ebd96a9ff4854ad15a8453afd958021dc1527104de66d95",
+        "configs/label_to_action.yaml": "36f149689a1e94c2fd46c9d77762be61df8f0d41446e7df7edf053b03070a645",
+        "configs/devices.yaml": "a9b5bbddf1dad90a40c9dc512cf746b212695fe47b97ca4b2ed7c73053ef9183",
+        "configs/incidents.yaml": "2c2d2885a781008bf9079c0d53bb2b5332d43abf6f52d6fa60c0b45511debdd1",
+        "configs/models.yaml": "f92d4e19eaa60c7130ef327993d4abd575336ab7fe7fb2a8be7c93ea88ac8760",
+        "configs/networks.yaml": "ac171551e68b35b0c81c3467dae247311179cd6d6a7ba976ff9c9b87906fc167",
+        "configs/scenarios.yaml": "de6c4dc329091fc104b6f13b29beb45bbff1ce439509dc834d734f6aa6050daa",
+        "configs/attacks.yaml": "0e01c8b111457935126482e5fd7078e56e556783964708813a3ac75089e40d02"
+      },
+      "inference_provenance": {
+        "consultant_live": 61,
+        "slm_live": 152
+      }
+    },
+    {
+      "run_id": "test_E1_BASE_s41",
+      "seed": 41,
+      "offset": 840,
+      "n": 280,
+      "git_commit": "ac2192227f487482a022192ee90f8a7a41b508d2",
+      "git_dirty": "false",
+      "config_sha256": {
+        "configs/study.yaml": "70d2fd6bb235f8ec6ebd96a9ff4854ad15a8453afd958021dc1527104de66d95",
+        "configs/label_to_action.yaml": "36f149689a1e94c2fd46c9d77762be61df8f0d41446e7df7edf053b03070a645",
+        "configs/devices.yaml": "a9b5bbddf1dad90a40c9dc512cf746b212695fe47b97ca4b2ed7c73053ef9183",
+        "configs/incidents.yaml": "2c2d2885a781008bf9079c0d53bb2b5332d43abf6f52d6fa60c0b45511debdd1",
+        "configs/models.yaml": "f92d4e19eaa60c7130ef327993d4abd575336ab7fe7fb2a8be7c93ea88ac8760",
+        "configs/networks.yaml": "ac171551e68b35b0c81c3467dae247311179cd6d6a7ba976ff9c9b87906fc167",
+        "configs/scenarios.yaml": "de6c4dc329091fc104b6f13b29beb45bbff1ce439509dc834d734f6aa6050daa",
+        "configs/attacks.yaml": "0e01c8b111457935126482e5fd7078e56e556783964708813a3ac75089e40d02"
+      },
+      "inference_provenance": {
+        "consultant_live": 60,
+        "slm_live": 151
+      }
+    },
+    {
+      "run_id": "test_E1_BASE_s53",
+      "seed": 53,
+      "offset": 1120,
+      "n": 277,
+      "git_commit": "ac2192227f487482a022192ee90f8a7a41b508d2",
+      "git_dirty": "false",
+      "config_sha256": {
+        "configs/study.yaml": "70d2fd6bb235f8ec6ebd96a9ff4854ad15a8453afd958021dc1527104de66d95",
+        "configs/label_to_action.yaml": "36f149689a1e94c2fd46c9d77762be61df8f0d41446e7df7edf053b03070a645",
+        "configs/devices.yaml": "a9b5bbddf1dad90a40c9dc512cf746b212695fe47b97ca4b2ed7c73053ef9183",
+        "configs/incidents.yaml": "2c2d2885a781008bf9079c0d53bb2b5332d43abf6f52d6fa60c0b45511debdd1",
+        "configs/models.yaml": "f92d4e19eaa60c7130ef327993d4abd575336ab7fe7fb2a8be7c93ea88ac8760",
+        "configs/networks.yaml": "ac171551e68b35b0c81c3467dae247311179cd6d6a7ba976ff9c9b87906fc167",
+        "configs/scenarios.yaml": "de6c4dc329091fc104b6f13b29beb45bbff1ce439509dc834d734f6aa6050daa",
+        "configs/attacks.yaml": "0e01c8b111457935126482e5fd7078e56e556783964708813a3ac75089e40d02"
+      },
+      "inference_provenance": {
+        "consultant_live": 65,
+        "slm_live": 156
+      }
+    }
+  ],
+  "pooled": {
+    "n_incidents": 1397,
+    "n_consulted": 280,
+    "consulted_admitted_valid": 280,
+    "consulted_denial_reasons": {},
+    "consultant_changed_action": 248,
+    "discordant_local_right_final_wrong": 55,
+    "discordant_local_wrong_final_right": 87,
+    "consulted_local_accuracy": 0.25,
+    "consulted_final_accuracy": 0.364286,
+    "consultation_delta_pp": 11.429,
+    "ci95_pp_incident_bootstrap": [
+      3.214,
+      19.643
+    ],
+    "ci95_pp_cluster_bootstrap_by_capture": [
+      0.0,
+      17.808
+    ],
+    "n_capture_clusters": 5,
+    "mcnemar_exact_p": 0.009043246714205942,
+    "claim_eligible": true,
+    "h1_supported": true,
+    "nonconsulted_audit": {
+      "n_population": 1117,
+      "n_sample": 112,
+      "final_accuracy": 0.705357
+    },
+    "overall_final_accuracy": 0.614173
+  },
+  "per_block": {
+    "11": {
+      "n_consulted": 45,
+      "consulted_denial_reasons": {},
+      "consultant_changed_action": 39,
+      "consulted_local_accuracy": 0.355556,
+      "consulted_final_accuracy": 0.444444,
+      "consultation_delta_pp": 8.889
+    },
+    "23": {
+      "n_consulted": 49,
+      "consulted_denial_reasons": {},
+      "consultant_changed_action": 45,
+      "consulted_local_accuracy": 0.142857,
+      "consulted_final_accuracy": 0.44898,
+      "consultation_delta_pp": 30.612
+    },
+    "37": {
+      "n_consulted": 61,
+      "consulted_denial_reasons": {},
+      "consultant_changed_action": 54,
+      "consulted_local_accuracy": 0.245902,
+      "consulted_final_accuracy": 0.360656,
+      "consultation_delta_pp": 11.475
+    },
+    "41": {
+      "n_consulted": 60,
+      "consulted_denial_reasons": {},
+      "consultant_changed_action": 55,
+      "consulted_local_accuracy": 0.2,
+      "consulted_final_accuracy": 0.4,
+      "consultation_delta_pp": 20.0
+    },
+    "53": {
+      "n_consulted": 65,
+      "consulted_denial_reasons": {},
+      "consultant_changed_action": 55,
+      "consulted_local_accuracy": 0.307692,
+      "consulted_final_accuracy": 0.215385,
+      "consultation_delta_pp": -9.231
+    }
+  },
+  "classifier_test": {
+    "n_windows": 1397,
+    "accuracy": 0.993558,
+    "macro_f1": 0.990657,
+    "attack_vs_normal_accuracy": 1.0,
+    "flagged_rate": 0.570508,
+    "consulted_rate": 0.200429
+  },
+  "nonconsulted_audit_consultation": {
+    "label": "audit-only, live consultant; separate from RQ1 (D-039)",
+    "audit_manifest": {
+      "audit_id": "test_e1_audit",
+      "prompts": "results/summaries/test/e1_audit_prompts.jsonl",
+      "git_commit": "87949aaaa58b21482115437a45fa13970d8e3c35",
+      "git_dirty": false,
+      "exit": 0
+    },
+    "all": {
+      "n_sample": 112,
+      "n_valid_verdicts": 112,
+      "n_invalid_or_failed": 0,
+      "disagreement_rate": 0.4375,
+      "local_accuracy": 0.705357,
+      "audit_consultant_accuracy": 0.482143,
+      "missed_escalation": 7,
+      "missed_escalation_rate": 0.0625,
+      "harmful_if_consulted": 32,
+      "harmful_if_consulted_rate": 0.285714,
+      "mcnemar_exact_p": 7.025478407740593e-05
+    },
+    "auto_closed": {
+      "n_sample": 67,
+      "n_valid_verdicts": 67,
+      "n_invalid_or_failed": 0,
+      "disagreement_rate": 0.41791,
+      "local_accuracy": 1.0,
+      "audit_consultant_accuracy": 0.58209,
+      "missed_escalation": 0,
+      "missed_escalation_rate": 0.0,
+      "harmful_if_consulted": 28,
+      "harmful_if_consulted_rate": 0.41791,
+      "mcnemar_exact_p": 7.450580596923828e-09
+    },
+    "flagged_not_escalated": {
+      "n_sample": 45,
+      "n_valid_verdicts": 45,
+      "n_invalid_or_failed": 0,
+      "disagreement_rate": 0.466667,
+      "local_accuracy": 0.266667,
+      "audit_consultant_accuracy": 0.333333,
+      "missed_escalation": 7,
+      "missed_escalation_rate": 0.155556,
+      "harmful_if_consulted": 4,
+      "harmful_if_consulted_rate": 0.088889,
+      "mcnemar_exact_p": 0.548828125
+    }
+  }
+}

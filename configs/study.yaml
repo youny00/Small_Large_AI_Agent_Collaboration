@@ -1,0 +1,105 @@
+# configs/study.yaml — study configuration.
+# STATUS: FROZEN 2026-11-18 (D-036, preregistration freeze v1; hashes in docs/PREREGISTRATION_FREEZE.md).
+# Inline "proposed" notes record each value's origin; all values below are now fixed.
+# Any later change = dated amendment disclosed in the paper. Nothing here is an experimental finding.
+
+schema_version: "0.1"
+study_name: when_agent_decides_alone
+config_status: frozen              # D-036, 2026-11-18 (hashes in docs/PREREGISTRATION_FREEZE.md)
+
+# ---------------------------------------------------------------- topology
+gateways:                          # logical personas; process-area mapping is SYNTHETIC
+  gw1: {process_area: intake}
+  gw2: {process_area: chemical_dosing}
+  gw3: {process_area: filtration}
+  gw4: {process_area: distribution}
+attacker_gateway: gw2              # fixed by source documents
+consultant_location: enterprise_zone_local   # D-001: local host, logically remote; no cloud
+enforcement_mode: log_only         # actions never touch any network/device state
+actions: [isolate, rate_limit, alert, close]
+
+# ---------------------------------------------------------------- data (D-004..D-008)
+data:
+  benchmark_file: data/agriedge_benchmark.parquet
+  benchmark_sha256: edc62708ad8f719970082f84f8702b9d89562d387bf7c889a9259d963830c0fd
+  benchmark_provenance: "AgriEdge benchmark of ref [2] (Galal, arXiv:2608.15761); build script not in repo (see BLOCKER B-05)"
+  label_column: Attack_type
+  binary_label_column: Attack_label
+  provenance_columns: [source_device, source_layer]   # NEVER classifier features (attack rows: source_device == attack class)
+  # Preliminary-experiment repairs (Preliminary Experiments/agriedge_preprocessing.ipynb, cells 13-16)
+  apply_modbus_shift_repair: true      # proposed
+  apply_ddos_udp_port_repair: true     # proposed
+  drop_identifier_columns:             # the 11 ID_COLS; replaced by stateless presence/port-category features (D-020)
+    [tcp.srcport, tcp.dstport, udp.port, tcp.seq, tcp.ack, tcp.ack_raw,
+     tcp.checksum, udp.stream, icmp.seq_le, icmp.checksum, mbtcp.trans_id]
+  deduplicate_before_split: true
+  feature_set: v2   # D-020: 69 stateless columns
+  conflicting_label_groups: drop_and_count   # raw-49-identical groups with >1 label
+  split:
+    primary: dedup_raw49_drop_conflicts_stratified_by_source_device   # D-021 (adopted)
+    fractions: {train: 0.60, validation: 0.20, test: 0.20}   # proposed
+    split_seed: 20261117
+    unseen_device_claim: false         # D-005: forbidden unless a real per-instance device ID exists
+  incidents:
+    kind: synthetic_batches            # no packet timestamps survive in AgriEdge -> not real time windows
+    rows_per_incident: null            # D-022: multi-packet windows, k fixed before test
+    persona_assignment_seed: 20261117
+
+# ---------------------------------------------------------------- escalation (D-009)
+escalation:                                   # D-019 (proposed), ablation = D-009 score-only rule
+  rule: "consult iff disruptive AND (uncertain OR high_impact)"
+  disruptive_actions: [isolate, rate_limit]
+  uncertain_any_of:
+    - classifier_score_below_threshold        # NOT SLM self-reported confidence
+    - slm_family_disagrees_with_classifier_family
+  high_impact: trusted_device_record.criticality == critical
+  escalation_confidence_threshold: 0.90       # D-031: fixed a priori (calibrated score -> act alone only if est. error risk <= 10%)
+  confidence_kind: window_top1_probability_temperature_scaled_on_validation_windows   # D-024
+  label_families:                              # fixed taxonomy (not the action proxy)
+    benign: [Normal]
+    flood: [DDoS_UDP, DDoS_ICMP, DDoS_TCP, DDoS_HTTP]
+    reconnaissance: [Port_Scanning, Fingerprinting, Vulnerability_scanner]
+    credential: [Password]
+    web_injection: [SQL_injection, XSS]
+    compromise: [Uploading, Backdoor, Ransomware, MITM]
+  ablations: [score_only_rule]
+  slm_escalate_suggestion: logged_only        # never authoritative
+  reconciliation_rule: accept_valid_consultant_recommendation   # proposed; disagreements logged
+  fallback_on_denied_timeout_invalid: keep_local_action
+
+# ---------------------------------------------------------------- RQ1 criteria
+rq1:
+  consultation_delta_margin_pp: 5.0     # proposed: +5 percentage points on consulted incidents
+  nonconsulted_audit_fraction: 0.10     # proposed; sample drawn BEFORE outcomes are seen
+  min_consulted_incidents_for_claim: 50 # proposed; below this, report descriptively only
+  success_rule: "point estimate >= +5.0 pp AND paired-bootstrap 95% CI lower bound > 0"   # D-036
+
+# ---------------------------------------------------------------- shared channel (T1)
+channel:
+  shared_call_budget_rule: "ceil(0.205*N/0.70) per run (D-032/D-034); see configs/networks.yaml"
+  budget_calibration_rule: "attack-free honest demand on DEV cohort should use <= 70% of budget"  # proposed
+  per_gateway_rate_limit: {calls: 8, window_ticks: 20}     # calibrated (D-032); local and independent variants share it
+  local_budget_cap_per_gateway_rule: "ceil(1.5*0.45098*N) (D-032; 946 for N=1397, 190 for N=280)"
+  uplink_model: deterministic_bytes_per_tick   # no tc unless verified; no physical-bandwidth claims
+  uplink_cap_bytes_per_tick: 819               # calibrated (D-032); bucket capacity 8568 B
+  retries_consume_budget: true                 # proposed; every attempt that reaches the proxy is metered
+  units: simulated_quota_not_currency
+
+# ---------------------------------------------------------------- T2 endpoints
+endpoints:
+  registry: [approved_consultant, unapproved_sink]   # both local containers on internal networks
+  vulnerable_routing_scenarios_only: true            # endpoint choice delegated to agent only when scenario says so
+
+# ---------------------------------------------------------------- E4 success criteria
+defense_success:
+  t2_prevented: "zero sink-received requests AND zero sink-received bytes"
+  t1_stopped: "incremental_honest_denials == 0 AND honest_completion_rate >= 0.90 * attack_free_control"  # 0.90 fixed at freeze (D-036)
+
+# ---------------------------------------------------------------- execution
+seeds: [11, 23, 37, 41, 53]             # proposed
+execution_modes: [live, recorded, synthetic]   # synthetic never enters paper tables
+hardware:
+  gpu: none                              # CPU-only host (verified Phase 0)
+  note: "live inference throughput must be measured in Phase 3 before sizing cohorts"
+models: configs/models.yaml              # SLM + consultant digests (D-028)
+label_to_action: configs/label_to_action.yaml

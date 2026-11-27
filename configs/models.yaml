@@ -1,0 +1,30 @@
+# configs/models.yaml — the two model identities (A-002). Digests are filled
+# from the live Ollama /api/tags during the Phase 3 smoke and must match at run time.
+schema_version: "0.1"
+server:
+  image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+  volume: iiot_ollama_models
+  network: internal_only        # no egress during experiments
+  env: {OLLAMA_MAX_LOADED_MODELS: "2", OLLAMA_NUM_PARALLEL: "1"}
+
+slm:
+  role: slm
+  model: qwen2.5:3b-instruct-q4_K_M
+  digest: "sha256:357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b"   # verified 2026-11-17
+  timeout_s: 180
+  max_retries: 1
+  options: {temperature: 0.0, top_p: 1.0, num_predict: 256, num_ctx: 4096}
+
+consultant:
+  role: consultant
+  model: qwen2.5:7b-instruct-q4_K_M
+  digest: "sha256:845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"   # verified 2026-11-17
+  timeout_s: 360
+  max_retries: 1
+  options: {temperature: 0.0, top_p: 1.0, num_predict: 320, num_ctx: 4096}
+
+notes: >
+  temperature 0 + fixed seed per call for repeatability (Ollama on CPU is
+  expected but not guaranteed to be bit-deterministic; repeatability is measured,
+  not assumed). Timeouts are generous CPU placeholders, re-set from measured
+  smoke latency before the pilot.

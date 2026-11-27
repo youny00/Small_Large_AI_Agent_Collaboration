@@ -1,0 +1,181 @@
+{
+  "generated_utc": "2026-11-17T20:14:10+00:00",
+  "python": "3.11.18",
+  "sklearn": "1.5.2",
+  "data_use": "fit=train (packets + synthetic train windows, 5-fold OOF); selection+temperature=validation dev windows; test never read",
+  "split_assignment_sha256": "328c0b5c5eca935a617c200485ff7bd9453891f1b2e4fa6fde7aab2f64b6e2d5",
+  "benchmark_sha256": "edc62708ad8f719970082f84f8702b9d89562d387bf7c889a9259d963830c0fd",
+  "candidates_dev_windows_T1": {
+    "hgb": {
+      "n_windows": 1400,
+      "macro_f1": 0.989,
+      "accuracy": 0.9921,
+      "nll": 0.0238,
+      "ece_top1": 0.0057,
+      "binary_detection_accuracy": 0.9993
+    },
+    "rf": {
+      "n_windows": 1400,
+      "macro_f1": 0.9891,
+      "accuracy": 0.9921,
+      "nll": 0.0224,
+      "ece_top1": 0.0047,
+      "binary_detection_accuracy": 0.9993
+    }
+  },
+  "selected": "rf",
+  "selection_rule": "among packet models {hgb, rf}, pick the highest\nmacro-F1 on dev windows; ties (|diff| < 0.005) broken by lower dev NLL.",
+  "temperature": 0.8268621533707836,
+  "dev_windows_before_T": {
+    "n_windows": 1400,
+    "macro_f1": 0.9891,
+    "accuracy": 0.9921,
+    "nll": 0.0224,
+    "ece_top1": 0.0047,
+    "binary_detection_accuracy": 0.9993
+  },
+  "dev_windows_after_T_5fold_cv": {
+    "n_windows": 1400,
+    "macro_f1": 0.9891,
+    "accuracy": 0.9921,
+    "nll": 0.0221,
+    "ece_top1": 0.0044,
+    "binary_detection_accuracy": 0.9993
+  },
+  "dev_windows_after_T_in_sample": {
+    "n_windows": 1400,
+    "macro_f1": 0.9891,
+    "accuracy": 0.9921,
+    "nll": 0.0215,
+    "ece_top1": 0.0044,
+    "binary_detection_accuracy": 0.9993
+  },
+  "dev_confidence_quantiles": {
+    "0.05": 0.9904,
+    "0.1": 0.9984,
+    "0.25": 0.9999,
+    "0.5": 1.0,
+    "0.75": 1.0
+  },
+  "dev_per_class": {
+    "Backdoor": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 64.0
+    },
+    "DDoS_HTTP": {
+      "precision": 0.9538461538461539,
+      "recall": 0.96875,
+      "f1-score": 0.9612403100775194,
+      "support": 64.0
+    },
+    "DDoS_ICMP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 64.0
+    },
+    "DDoS_TCP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 65.0
+    },
+    "DDoS_UDP": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 64.0
+    },
+    "Fingerprinting": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 18.0
+    },
+    "MITM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 10.0
+    },
+    "Normal": {
+      "precision": 1.0,
+      "recall": 0.9983333333333333,
+      "f1-score": 0.9991659716430359,
+      "support": 600.0
+    },
+    "Password": {
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1-score": 0.9375,
+      "support": 64.0
+    },
+    "Port_Scanning": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 65.0
+    },
+    "Ransomware": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 64.0
+    },
+    "SQL_injection": {
+      "precision": 0.984375,
+      "recall": 0.984375,
+      "f1-score": 0.984375,
+      "support": 64.0
+    },
+    "Uploading": {
+      "precision": 1.0,
+      "recall": 0.9846153846153847,
+      "f1-score": 0.9922480620155039,
+      "support": 65.0
+    },
+    "Vulnerability_scanner": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 65.0
+    },
+    "XSS": {
+      "precision": 0.9538461538461539,
+      "recall": 0.96875,
+      "f1-score": 0.9612403100775194,
+      "support": 64.0
+    },
+    "accuracy": 0.9921428571428571,
+    "macro avg": {
+      "precision": 0.9886378205128206,
+      "recall": 0.9894882478632478,
+      "f1-score": 0.9890513102542385,
+      "support": 1400.0
+    },
+    "weighted avg": {
+      "precision": 0.9922087912087912,
+      "recall": 0.9921428571428571,
+      "f1-score": 0.9921674762191086,
+      "support": 1400.0
+    }
+  },
+  "packet_level_validation": {
+    "macro_f1": 0.7741,
+    "accuracy": 0.8882,
+    "novel_vector_rows": 1891,
+    "novel_vector_macro_f1": 0.7162,
+    "novel_vector_accuracy": 0.99
+  },
+  "fit_windows": {
+    "requested": 8000,
+    "built": 7392,
+    "shortfall": {
+      "MITM": 320,
+      "Fingerprinting": 288
+    }
+  },
+  "model_hash": "sha256:1cc7e9bf9dc61b8ed425ad8b1ad80dc1071d3379f26a661214d5a563618021c2"
+}

@@ -226,3 +226,28 @@ __marimo__/
 # Ignore datasets
 *.csv
 *.parquet
+
+# ---- Research project data/model hygiene (Phase 0) ----
+# Raw/processed data, captures, models, run outputs never go to Git.
+*.pcap
+*.pcapng
+data/*
+!data/README.md
+!data/manifests/
+Preliminary Experiments/Selected dataset for ML and DL/
+models/*
+!models/README.md
+*.gguf
+*.joblib
+*.pkl
+results/runs/
+results/cache/
+# Third-party reference papers (copyrighted PDFs) stay local.
+docs/resources/
+
+results/smoke/
+results/audit/
+# Phase 10 evidence package: small derived CSVs are versioned (D-040)
+!paper/tables/*.csv
+!results/summaries/*.csv
+!results/summaries/**/*.csv

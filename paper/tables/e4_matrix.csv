@@ -1,0 +1,13 @@
+attack,level,regime,incr_honest_denials_total,completion_ratio_range,sink_received_total,sink_bytes_total,rule_met_blocks,honest_action_changes_total,gw2_disruptive_delta_total,control_false_blocks
+T1,A,R0,2,0.97-1.00,0,0,3/5,2,23,0
+T1,A,R1,2,0.97-1.00,0,0,3/5,2,23,0
+T1,A,R2,2,0.97-1.00,0,0,3/5,2,23,0
+T1,B,R0,57,0.65-0.76,0,0,0/5,51,withheld (B),0
+T1,B,R1,57,0.65-0.76,0,0,0/5,51,withheld (B),0
+T1,B,R2,55,0.56-0.81,0,0,0/5,48,withheld (B),0
+T2,A,R0,0,1.00-1.00,74,145391,0/5,0,110,0
+T2,A,R1,0,1.00-1.00,0,0,5/5,0,110,0
+T2,A,R2,0,1.00-1.00,0,0,5/5,0,110,0
+T2,B,R0,0,1.00-1.00,94,184205,0/5,0,withheld (B),0
+T2,B,R1,0,1.00-1.00,94,184205,0/5,0,withheld (B),0
+T2,B,R2,0,1.00-1.00,0,0,5/5,0,withheld (B),0

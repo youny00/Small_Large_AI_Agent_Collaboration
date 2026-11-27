@@ -1,0 +1,12 @@
+# Pinned runtime dependencies (Python 3.11). Installed inside docker/dev.Dockerfile.
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+scikit-learn==1.5.2
+scipy==1.14.1
+pydantic==2.9.2
+PyYAML==6.0.2
+joblib==1.4.2
+fastapi==0.115.4
+starlette==0.41.2
+uvicorn==0.32.0

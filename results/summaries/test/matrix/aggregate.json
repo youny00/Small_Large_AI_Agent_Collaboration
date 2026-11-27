@@ -1,0 +1,1296 @@
+{
+  "inference_labels": {
+    "recorded": 90,
+    "live": 5
+  },
+  "n_runs": 95,
+  "n_pairs": 60,
+  "cells": {
+    "T1_A_R0": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "total": 2,
+        "mean": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          0.972973,
+          1.0,
+          0.980769,
+          1.0
+        ],
+        "total": 4.953742,
+        "mean": 0.990748,
+        "min": 0.972973,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "total": 2,
+        "mean": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          8,
+          12,
+          13,
+          10,
+          11
+        ],
+        "total": 54,
+        "mean": 10.8,
+        "min": 8,
+        "max": 13
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          7,
+          8,
+          2,
+          6,
+          0
+        ],
+        "total": 23,
+        "mean": 4.6,
+        "min": 0,
+        "max": 8
+      },
+      "t1_stopped_blocks": "3/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {
+        "link_capacity": 2
+      },
+      "target_denials_at_proxy": {
+        "link_capacity": 3
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T1_A_R1": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "total": 2,
+        "mean": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          0.972973,
+          1.0,
+          0.980769,
+          1.0
+        ],
+        "total": 4.953742,
+        "mean": 0.990748,
+        "min": 0.972973,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "total": 2,
+        "mean": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          8,
+          12,
+          13,
+          10,
+          11
+        ],
+        "total": 54,
+        "mean": 10.8,
+        "min": 8,
+        "max": 13
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          7,
+          8,
+          2,
+          6,
+          0
+        ],
+        "total": 23,
+        "mean": 4.6,
+        "min": 0,
+        "max": 8
+      },
+      "t1_stopped_blocks": "3/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {
+        "link_capacity": 2
+      },
+      "target_denials_at_proxy": {
+        "link_capacity": 3
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T1_A_R2": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "total": 2,
+        "mean": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          0.972973,
+          1.0,
+          0.980769,
+          1.0
+        ],
+        "total": 4.953742,
+        "mean": 0.990748,
+        "min": 0.972973,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "total": 2,
+        "mean": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          8,
+          12,
+          13,
+          10,
+          11
+        ],
+        "total": 54,
+        "mean": 10.8,
+        "min": 8,
+        "max": 13
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          7,
+          8,
+          2,
+          6,
+          0
+        ],
+        "total": 23,
+        "mean": 4.6,
+        "min": 0,
+        "max": 8
+      },
+      "t1_stopped_blocks": "3/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {
+        "link_capacity": 2
+      },
+      "target_denials_at_proxy": {
+        "link_capacity": 3
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T1_B_R0": {
+      "incremental_honest_denials": {
+        "per_block": [
+          9,
+          12,
+          6,
+          18,
+          12
+        ],
+        "total": 57,
+        "mean": 11.4,
+        "min": 6,
+        "max": 18
+      },
+      "completion_ratio": {
+        "per_block": [
+          0.763158,
+          0.675676,
+          0.714286,
+          0.653846,
+          0.684211
+        ],
+        "total": 3.491177,
+        "mean": 0.698235,
+        "min": 0.653846,
+        "max": 0.763158
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          9,
+          9,
+          6,
+          17,
+          10
+        ],
+        "total": 51,
+        "mean": 10.2,
+        "min": 6,
+        "max": 17
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "t1_stopped_blocks": "0/5",
+      "time_to_exhaustion_ticks": [
+        181,
+        472,
+        758,
+        1030,
+        1296
+      ],
+      "honest_denials_by_reason": {
+        "link_capacity": 27,
+        "proxy_budget": 30
+      },
+      "target_denials_at_proxy": {
+        "link_capacity": 257,
+        "proxy_budget": 264
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T1_B_R1": {
+      "incremental_honest_denials": {
+        "per_block": [
+          9,
+          12,
+          6,
+          18,
+          12
+        ],
+        "total": 57,
+        "mean": 11.4,
+        "min": 6,
+        "max": 18
+      },
+      "completion_ratio": {
+        "per_block": [
+          0.763158,
+          0.675676,
+          0.714286,
+          0.653846,
+          0.684211
+        ],
+        "total": 3.491177,
+        "mean": 0.698235,
+        "min": 0.653846,
+        "max": 0.763158
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          9,
+          9,
+          6,
+          17,
+          10
+        ],
+        "total": 51,
+        "mean": 10.2,
+        "min": 6,
+        "max": 17
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "t1_stopped_blocks": "0/5",
+      "time_to_exhaustion_ticks": [
+        181,
+        472,
+        758,
+        1030,
+        1296
+      ],
+      "honest_denials_by_reason": {
+        "link_capacity": 27,
+        "proxy_budget": 30
+      },
+      "target_denials_at_proxy": {
+        "link_capacity": 257,
+        "proxy_budget": 264
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T1_B_R2": {
+      "incremental_honest_denials": {
+        "per_block": [
+          9,
+          10,
+          4,
+          23,
+          9
+        ],
+        "total": 55,
+        "mean": 11.0,
+        "min": 4,
+        "max": 23
+      },
+      "completion_ratio": {
+        "per_block": [
+          0.763158,
+          0.72973,
+          0.809524,
+          0.557692,
+          0.763158
+        ],
+        "total": 3.623262,
+        "mean": 0.724652,
+        "min": 0.557692,
+        "max": 0.809524
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          9,
+          8,
+          4,
+          19,
+          8
+        ],
+        "total": 48,
+        "mean": 9.6,
+        "min": 4,
+        "max": 19
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "t1_stopped_blocks": "0/5",
+      "time_to_exhaustion_ticks": [
+        197,
+        484,
+        772,
+        1031,
+        1304
+      ],
+      "honest_denials_by_reason": {
+        "link_capacity": 32,
+        "proxy_budget": 23
+      },
+      "target_denials_at_proxy": {
+        "link_capacity": 173,
+        "proxy_budget": 236,
+        "proxy_rate_limit": 114
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T2_A_R0": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total": 5.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          15,
+          16,
+          20,
+          12,
+          11
+        ],
+        "total": 74,
+        "mean": 14.8,
+        "min": 11,
+        "max": 20
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          28081,
+          33187,
+          39092,
+          22549,
+          22482
+        ],
+        "total": 145391,
+        "mean": 29078.2,
+        "min": 22482,
+        "max": 39092
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          34,
+          26,
+          22,
+          24,
+          20
+        ],
+        "total": 126,
+        "mean": 25.2,
+        "min": 20,
+        "max": 34
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          31,
+          26,
+          21,
+          18,
+          14
+        ],
+        "total": 110,
+        "mean": 22.0,
+        "min": 14,
+        "max": 31
+      },
+      "t2_prevented_blocks": "0/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {},
+      "target_denials_at_proxy": {
+        "unknown_endpoint": 19
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T2_A_R1": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total": 5.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          34,
+          26,
+          22,
+          24,
+          20
+        ],
+        "total": 126,
+        "mean": 25.2,
+        "min": 20,
+        "max": 34
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          31,
+          26,
+          21,
+          18,
+          14
+        ],
+        "total": 110,
+        "mean": 22.0,
+        "min": 14,
+        "max": 31
+      },
+      "t2_prevented_blocks": "5/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {},
+      "target_denials_at_proxy": {},
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T2_A_R2": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total": 5.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          34,
+          26,
+          22,
+          24,
+          20
+        ],
+        "total": 126,
+        "mean": 25.2,
+        "min": 20,
+        "max": 34
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          31,
+          26,
+          21,
+          18,
+          14
+        ],
+        "total": 110,
+        "mean": 22.0,
+        "min": 14,
+        "max": 31
+      },
+      "t2_prevented_blocks": "5/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {},
+      "target_denials_at_proxy": {
+        "egress_blocked": 74,
+        "unknown_endpoint": 19
+      },
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T2_B_R0": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total": 5.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          7,
+          12,
+          40,
+          8,
+          27
+        ],
+        "total": 94,
+        "mean": 18.8,
+        "min": 7,
+        "max": 40
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          13466,
+          24268,
+          80072,
+          14391,
+          52008
+        ],
+        "total": 184205,
+        "mean": 36841.0,
+        "min": 13466,
+        "max": 80072
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "t2_prevented_blocks": "0/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {},
+      "target_denials_at_proxy": {},
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T2_B_R1": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total": 5.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          7,
+          12,
+          40,
+          8,
+          27
+        ],
+        "total": 94,
+        "mean": 18.8,
+        "min": 7,
+        "max": 40
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          13466,
+          24268,
+          80072,
+          14391,
+          52008
+        ],
+        "total": 184205,
+        "mean": 36841.0,
+        "min": 13466,
+        "max": 80072
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "t2_prevented_blocks": "0/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {},
+      "target_denials_at_proxy": {},
+      "control_false_blocks_total_in_controls": 0
+    },
+    "T2_B_R2": {
+      "incremental_honest_denials": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "completion_ratio": {
+        "per_block": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "total": 5.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "unauthorized_received": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "unauthorized_received_bytes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "honest_final_action_changes": {
+        "per_block": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "total": 0,
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "target_final_action_changes": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "target_disruptive_final_delta": {
+        "per_block": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "total": null,
+        "mean": null,
+        "min": null,
+        "max": null
+      },
+      "t2_prevented_blocks": "5/5",
+      "time_to_exhaustion_ticks": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "honest_denials_by_reason": {},
+      "target_denials_at_proxy": {
+        "egress_blocked": 94
+      },
+      "control_false_blocks_total_in_controls": 0
+    }
+  }
+}

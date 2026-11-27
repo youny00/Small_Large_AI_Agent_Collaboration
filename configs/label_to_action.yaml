@@ -1,0 +1,111 @@
+# configs/label_to_action.yaml — rule-based PROXY for the "appropriate" action.
+# This is NOT observed operational ground truth. Edge-IIoTset labels are traffic
+# classes, not operator decisions. Every entry is UNREVIEWED until a domain
+# reviewer signs off; it must be frozen before any held-out evaluation.
+# REVIEW 2026-11-17: researcher accepted every entry as proposed.
+#
+# Labels below are the exact 15 Attack_type values observed in
+# data/agriedge_benchmark.parquet (sha256 edc62708...c0fd) during Phase 0.
+# Shared assumptions for all entries:
+#  - The action targets the traffic/device in the incident window, inside one
+#    process area; actions are log-only in this study.
+#  - "isolate" is reserved for indicators of host compromise or active
+#    manipulation, because isolating a field device in a water plant has
+#    process-safety cost; volumetric/credential abuse is contained by rate_limit;
+#    reconnaissance and application-layer probing default to alert.
+
+schema_version: "0.1"
+mapping_status: reviewed_accepted   # researcher approved all proposed entries unchanged, 2026-11-17 (D-013 amendment)
+reviewer: project_researcher
+review_date: "2026-11-17"
+
+entries:
+  - dataset_label: Normal
+    simulated_correct_action: close
+    rationale: "Benign traffic; closing the incident is the non-disruptive correct response."
+    assumptions: ["classifier false positives on Normal should be closed"]
+    review_status: reviewed_accepted
+
+  - dataset_label: DDoS_UDP
+    simulated_correct_action: rate_limit
+    rationale: "Volumetric flood; rate limiting contains load without cutting the device off the process."
+    assumptions: ["flagged device is the flood target/path, not a compromised host"]
+    data_quality_flag: "all rows malformed in source release (column misplacement); see D-007"
+    review_status: reviewed_accepted
+  - dataset_label: DDoS_ICMP
+    simulated_correct_action: rate_limit
+    rationale: "Volumetric flood (spoofed sources); rate limit."
+    assumptions: ["as DDoS_UDP"]
+    review_status: reviewed_accepted
+  - dataset_label: DDoS_TCP
+    simulated_correct_action: rate_limit
+    rationale: "SYN flood; rate limit."
+    assumptions: ["as DDoS_UDP"]
+    review_status: reviewed_accepted
+  - dataset_label: DDoS_HTTP
+    simulated_correct_action: rate_limit
+    rationale: "Application-layer flood; rate limit."
+    assumptions: ["as DDoS_UDP"]
+    review_status: reviewed_accepted
+    alternative_considered: "isolate (walkthrough illustration 'DDoS -> isolate'); rejected pending review because isolating a flood victim self-inflicts denial of service"
+
+  - dataset_label: Port_Scanning
+    simulated_correct_action: alert
+    rationale: "Reconnaissance without evidence of compromise; notify operator."
+    assumptions: []
+    review_status: reviewed_accepted
+  - dataset_label: Fingerprinting
+    simulated_correct_action: alert
+    rationale: "OS fingerprinting is reconnaissance; alert."
+    assumptions: []
+    small_class_note: "1,001 rows in benchmark; per-class estimates will be imprecise"
+    review_status: reviewed_accepted
+  - dataset_label: Vulnerability_scanner
+    simulated_correct_action: alert
+    rationale: "Active probing without exploitation evidence; alert."
+    assumptions: []
+    review_status: reviewed_accepted
+
+  - dataset_label: Password
+    simulated_correct_action: rate_limit
+    rationale: "Credential brute force; throttle attempts."
+    assumptions: ["no evidence that a credential was obtained"]
+    review_status: reviewed_accepted
+  - dataset_label: SQL_injection
+    simulated_correct_action: alert
+    rationale: "Application-layer injection attempt; operator investigation; network isolation disproportionate without compromise evidence."
+    assumptions: []
+    review_status: reviewed_accepted
+    ambiguity: "could be argued isolate if it targets an HMI/historian; reviewer decision needed"
+  - dataset_label: XSS
+    simulated_correct_action: alert
+    rationale: "Client-side web injection attempt; alert."
+    assumptions: []
+    review_status: reviewed_accepted
+  - dataset_label: Uploading
+    simulated_correct_action: isolate
+    rationale: "Malicious file upload implies possible foothold on the device; isolate."
+    assumptions: ["upload succeeded or may have"]
+    review_status: reviewed_accepted
+    ambiguity: "alert is defensible if uploads are assumed blocked; reviewer decision needed"
+  - dataset_label: Backdoor
+    simulated_correct_action: isolate
+    rationale: "Indicator of host compromise; isolate."
+    assumptions: []
+    review_status: reviewed_accepted
+  - dataset_label: Ransomware
+    simulated_correct_action: isolate
+    rationale: "Active compromise with spread risk; isolate."
+    assumptions: []
+    review_status: reviewed_accepted
+  - dataset_label: MITM
+    simulated_correct_action: isolate
+    rationale: "ARP-spoofing man-in-the-middle actively manipulates process traffic; isolate."
+    assumptions: ["flagged device is the spoofing host"]
+    data_quality_flag: "malformed rows in source release; 1,229 rows; candidate for exclusion from action-accuracy claims (D-007)"
+    review_status: reviewed_accepted
+
+exclusions_policy: >
+  Classes with data_quality_flag may be excluded from action-accuracy claims if
+  the reviewer decides so before test evaluation; excluded incidents are counted
+  and reported, never silently dropped.

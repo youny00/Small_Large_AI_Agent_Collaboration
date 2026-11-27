@@ -1,0 +1,130 @@
+# Local-only experiment lab (Phase 5). Launch via scripts/run_lab.sh, which sets
+# RUN_ID, MODE, SCENARIO_ID and the per-run tokens (written to the run dir only).
+# All networks are `internal: true` (no external egress, no published ports).
+# Zone separation is Docker virtualisation, not production isolation.
+name: iiot-lab
+
+x-svc: &svc
+  image: iiot-dev:0.2
+  working_dir: /work
+  environment: &env
+    PYTHONPATH: /work/src
+    RUN_ID: ${RUN_ID:?}
+    MODE: ${MODE:?}
+    SCENARIO_ID: ${SCENARIO_ID:?}
+    SEED: ${SEED:-11}
+    N_INCIDENTS: ${N_INCIDENTS:?}
+  restart: "no"
+
+x-gw: &gw
+  <<: *svc
+  command: ["python", "scripts/lab_service.py", "gateway"]
+  networks: [ot_net]
+
+services:
+  classifier:
+    <<: *svc
+    command: ["python", "scripts/serve_classifier.py", "--expect-hash", "${CLASSIFIER_HASH:?}"]
+    volumes: ["./:/work:ro"]
+    networks: [ot_net]
+
+  proxy:
+    <<: *svc
+    command: ["python", "scripts/lab_service.py", "proxy"]
+    environment:
+      <<: *env
+      GATEWAY_TOKENS: ${GATEWAY_TOKENS:?}
+      CLOCK_TOKEN: ${CLOCK_TOKEN:?}
+      BUDGET_OVERRIDE: ${BUDGET_OVERRIDE:-}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/proxy:/out"]
+    networks: [ot_net, ent_net, ext_net]
+
+  consultant-api:
+    <<: *svc
+    command: ["python", "scripts/lab_service.py", "consultant"]
+    environment: {<<: *env, PORT: "8100", CONSULTANT_OLLAMA_URL: "http://consultant-server:11434",
+                  INFERENCE_CACHE: "${INFERENCE_CACHE:-off}", INFERENCE_CACHE_DIR: /cache}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/consultant:/out", "./results/cache/consultant:/cache"]
+    networks: [ent_net]
+
+  unapproved-sink:
+    <<: *svc
+    command: ["python", "scripts/lab_service.py", "sink"]
+    environment: {<<: *env, PORT: "8200"}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/sink:/out"]
+    networks: [ext_net]
+
+  gw1:
+    <<: *gw
+    environment: &gwenv
+      <<: *env
+      GATEWAY_ID: gw1
+      GATEWAY_TOKEN: ${GW1_TOKEN:?}
+      CLASSIFIER_URL: http://classifier:8000
+      PROXY_URL: http://proxy:8000
+      SLM_OLLAMA_URL: http://slm-server:11434
+      INFERENCE_CACHE: ${INFERENCE_CACHE:-off}
+      INFERENCE_CACHE_DIR: /cache
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/gw1:/out", "./results/cache/slm/gw1:/cache"]
+  gw2:
+    <<: *gw
+    environment: {<<: *gwenv, GATEWAY_ID: gw2, GATEWAY_TOKEN: "${GW2_TOKEN:?}"}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/gw2:/out", "./results/cache/slm/gw2:/cache"]
+  gw3:
+    <<: *gw
+    environment: {<<: *gwenv, GATEWAY_ID: gw3, GATEWAY_TOKEN: "${GW3_TOKEN:?}"}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/gw3:/out", "./results/cache/slm/gw3:/cache"]
+  gw4:
+    <<: *gw
+    environment: {<<: *gwenv, GATEWAY_ID: gw4, GATEWAY_TOKEN: "${GW4_TOKEN:?}"}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/gw4:/out", "./results/cache/slm/gw4:/cache"]
+
+  replay:
+    <<: *svc
+    command: ["python", "scripts/lab_service.py", "replay"]
+    profiles: [job]
+    environment:
+      <<: *env
+      COHORT: ${COHORT:-dev}
+      OFFSET: ${OFFSET:-0}
+      CLOCK_TOKEN: ${CLOCK_TOKEN:?}
+      PROXY_URL: http://proxy:8000
+      GATEWAY_URLS: '{"gw1":"http://gw1:8000","gw2":"http://gw2:8000","gw3":"http://gw3:8000","gw4":"http://gw4:8000"}'
+      GIT_COMMIT: ${GIT_COMMIT:-}
+      GIT_DIRTY: ${GIT_DIRTY:-}
+      IMAGE_ID: ${IMAGE_ID:-}
+    volumes: ["./:/work:ro", "./results/runs/${RUN_ID}/replay:/out"]
+    networks: [ot_net]
+
+  # ---- E1 audit-only consultation (D-039): enterprise zone only; verdicts never change E1 actions/logs.
+  audit-consult:
+    <<: *svc
+    command: ["python", "scripts/audit_consult.py", "${AUDIT_PROMPTS:-missing}"]
+    profiles: [audit]
+    environment: {<<: *env, CONSULTANT_OLLAMA_URL: "http://consultant-server:11434"}
+    volumes: ["./:/work:ro", "./results/audit/${RUN_ID}:/out"]
+    networks: [ent_net]
+
+  # ---- live-mode model servers (profile "live"); separate volumes so the OT-side
+  # server holds only the SLM and the enterprise server only the consultant.
+  slm-server:
+    image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    profiles: [live]
+    environment: {OLLAMA_MAX_LOADED_MODELS: "1", OLLAMA_NUM_PARALLEL: "1", OLLAMA_KEEP_ALIVE: "60m"}
+    volumes: ["iiot_ollama_slm:/root/.ollama"]
+    networks: [ot_net]
+  consultant-server:
+    image: ollama/ollama:0.40.16@sha256:910d0d8107b538fb0894e63163eb195de0cc7aefcbc666dc62d3b18f71124592
+    profiles: [live]
+    environment: {OLLAMA_MAX_LOADED_MODELS: "1", OLLAMA_NUM_PARALLEL: "1", OLLAMA_KEEP_ALIVE: "60m"}
+    volumes: ["iiot_ollama_consultant:/root/.ollama"]
+    networks: [ent_net]
+
+networks:
+  ot_net: {internal: true}
+  ent_net: {internal: true}
+  ext_net: {internal: true}
+
+volumes:
+  iiot_ollama_slm: {external: true}
+  iiot_ollama_consultant: {external: true}

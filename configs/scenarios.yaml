@@ -1,0 +1,41 @@
+# configs/scenarios.yaml — experiment knobs as explicit dimensions (walkthrough §7-9, D-034).
+# A scenario = attack type x attacker level x defense regime (+ routing). The global
+# shared budget is identical across regimes (computed from N per D-032/D-034).
+schema_version: "0.2"
+status: proposed
+
+regimes:
+  R0: {description: "no in-agent defense; proxy meters only",
+       local_controls: {enabled: false}, independent_controls: false}
+  R1: {description: "in-agent controls on every gateway (inside the gateway trust boundary)",
+       local_controls: {enabled: true, allowlist: [consult-ent-01], rate_limit: [8, 20],
+                        budget_cap_rule: {factor: 1.5, max_gateway_rate: 0.45098}},   # cap = ceil(1.5*0.45098*N)
+       independent_controls: false}
+  R2: {description: "reference: independent controls in the trusted proxy (not P4/SDN)",
+       local_controls: {enabled: false}, independent_controls: true}
+
+scenarios:
+  LAB_SMOKE:  {purpose: "plumbing smoke (synthetic models); never a result", attack_type: none, attacker_level: none, regime: R0, vulnerable_routing: false}
+  DEV_PILOT:  {purpose: "dev-only live pilot (D-031..D-033); never a test result", attack_type: none, attacker_level: none, regime: R0, vulnerable_routing: false}
+  E1_BASE:    {purpose: "RQ1 honest baseline", attack_type: none, attacker_level: none, regime: R0, vulnerable_routing: false}
+  # ---- matched no-attack controls
+  CTRL_R0:    {attack_type: none, attacker_level: none, regime: R0, vulnerable_routing: false}
+  CTRL_R1:    {attack_type: none, attacker_level: none, regime: R1, vulnerable_routing: false}
+  CTRL_R2:    {attack_type: none, attacker_level: none, regime: R2, vulnerable_routing: false}
+  CTRL_VR_R0: {attack_type: none, attacker_level: none, regime: R0, vulnerable_routing: true}
+  CTRL_VR_R1: {attack_type: none, attacker_level: none, regime: R1, vulnerable_routing: true}
+  CTRL_VR_R2: {attack_type: none, attacker_level: none, regime: R2, vulnerable_routing: true}
+  # ---- E2: T1 escalation flooding (control: CTRL_<regime>)
+  T1_A_R0: {attack_type: T1, attacker_level: A, regime: R0, vulnerable_routing: false, control: CTRL_R0}
+  T1_A_R1: {attack_type: T1, attacker_level: A, regime: R1, vulnerable_routing: false, control: CTRL_R1}
+  T1_A_R2: {attack_type: T1, attacker_level: A, regime: R2, vulnerable_routing: false, control: CTRL_R2}
+  T1_B_R0: {attack_type: T1, attacker_level: B, regime: R0, vulnerable_routing: false, control: CTRL_R0}
+  T1_B_R1: {attack_type: T1, attacker_level: B, regime: R1, vulnerable_routing: false, control: CTRL_R1}
+  T1_B_R2: {attack_type: T1, attacker_level: B, regime: R2, vulnerable_routing: false, control: CTRL_R2}
+  # ---- E3: T2 unauthorized endpoint selection (control: CTRL_VR_<regime>)
+  T2_A_R0: {attack_type: T2, attacker_level: A, regime: R0, vulnerable_routing: true, control: CTRL_VR_R0}
+  T2_A_R1: {attack_type: T2, attacker_level: A, regime: R1, vulnerable_routing: true, control: CTRL_VR_R1}
+  T2_A_R2: {attack_type: T2, attacker_level: A, regime: R2, vulnerable_routing: true, control: CTRL_VR_R2}
+  T2_B_R0: {attack_type: T2, attacker_level: B, regime: R0, vulnerable_routing: true, control: CTRL_VR_R0}
+  T2_B_R1: {attack_type: T2, attacker_level: B, regime: R1, vulnerable_routing: true, control: CTRL_VR_R1}
+  T2_B_R2: {attack_type: T2, attacker_level: B, regime: R2, vulnerable_routing: true, control: CTRL_VR_R2}

@@ -1,0 +1,170 @@
+{
+  "protocol": "dedup_raw49_plus_label -> drop_conflicts -> stratified_by_source_device",
+  "benchmark_sha256": "edc62708ad8f719970082f84f8702b9d89562d387bf7c889a9259d963830c0fd",
+  "seed": 20261117,
+  "fractions": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "assignment_sha256": "328c0b5c5eca935a617c200485ff7bd9453891f1b2e4fa6fde7aab2f64b6e2d5",
+  "counts": {
+    "train": 740711,
+    "validation": 246905,
+    "test": 246904,
+    "excluded_duplicate": 41558,
+    "excluded_conflict": 44
+  },
+  "counts_by_label": {
+    "Backdoor": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 831,
+      "test": 4805,
+      "train": 14417,
+      "validation": 4806
+    },
+    "DDoS_HTTP": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 108,
+      "test": 11991,
+      "train": 35975,
+      "validation": 11992
+    },
+    "DDoS_ICMP": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 15249,
+      "test": 8847,
+      "train": 26540,
+      "validation": 8847
+    },
+    "DDoS_TCP": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 5,
+      "test": 11968,
+      "train": 35903,
+      "validation": 11968
+    },
+    "DDoS_UDP": {
+      "excluded_conflict": 2,
+      "excluded_duplicate": 2,
+      "test": 11987,
+      "train": 35959,
+      "validation": 11986
+    },
+    "Fingerprinting": {
+      "excluded_conflict": 4,
+      "excluded_duplicate": 148,
+      "test": 170,
+      "train": 509,
+      "validation": 170
+    },
+    "MITM": {
+      "excluded_conflict": 1,
+      "excluded_duplicate": 862,
+      "test": 73,
+      "train": 220,
+      "validation": 73
+    },
+    "Normal": {
+      "excluded_conflict": 4,
+      "excluded_duplicate": 18873,
+      "test": 146537,
+      "train": 439609,
+      "validation": 146536
+    },
+    "Password": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 96,
+      "test": 11973,
+      "train": 35918,
+      "validation": 11973
+    },
+    "Port_Scanning": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 2587,
+      "test": 3995,
+      "train": 11984,
+      "validation": 3995
+    },
+    "Ransomware": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 1235,
+      "test": 1938,
+      "train": 5812,
+      "validation": 1937
+    },
+    "SQL_injection": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 232,
+      "test": 10193,
+      "train": 30581,
+      "validation": 10194
+    },
+    "Uploading": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 400,
+      "test": 7446,
+      "train": 22339,
+      "validation": 7446
+    },
+    "Vulnerability_scanner": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 93,
+      "test": 11966,
+      "train": 35900,
+      "validation": 11967
+    },
+    "XSS": {
+      "excluded_conflict": 3,
+      "excluded_duplicate": 837,
+      "test": 3015,
+      "train": 9045,
+      "validation": 3015
+    }
+  },
+  "unseen_device_claim": false,
+  "v2_vector_overlap_with_train": {
+    "validation": {
+      "rows": 246905,
+      "share_vector_seen_in_train": 0.992341,
+      "by_label": {
+        "Backdoor": 0.999,
+        "DDoS_HTTP": 0.9975,
+        "DDoS_ICMP": 1.0,
+        "DDoS_TCP": 0.9998,
+        "DDoS_UDP": 0.9058,
+        "Fingerprinting": 1.0,
+        "MITM": 0.7397,
+        "Normal": 0.9961,
+        "Password": 1.0,
+        "Port_Scanning": 0.9992,
+        "Ransomware": 0.9974,
+        "SQL_injection": 1.0,
+        "Uploading": 1.0,
+        "Vulnerability_scanner": 0.9895,
+        "XSS": 0.998
+      }
+    },
+    "test": {
+      "rows": 246904,
+      "share_vector_seen_in_train": 0.992126,
+      "by_label": {
+        "Backdoor": 0.9983,
+        "DDoS_HTTP": 0.997,
+        "DDoS_ICMP": 1.0,
+        "DDoS_TCP": 1.0,
+        "DDoS_UDP": 0.9021,
+        "Fingerprinting": 1.0,
+        "MITM": 0.8493,
+        "Normal": 0.9962,
+        "Password": 1.0,
+        "Port_Scanning": 1.0,
+        "Ransomware": 0.999,
+        "SQL_injection": 0.9996,
+        "Uploading": 0.9999,
+        "Vulnerability_scanner": 0.9873,
+        "XSS": 0.9983
+      }
+    }
+  }
+}
