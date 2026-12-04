@@ -292,3 +292,21 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
   - removing the CI and preregistration from the abstract;
   - removing the contributions list, the Positioning subsection, the containment paragraph, the classifier rationale (Tejero et al.), the Ikbarieh invocation point, the scope paragraph and future work.
 - **Consequence:** the novelty is narrowed further because fair-serving work covers cross-client denial in multi-tenant serving. No numbers changed; wording rules are in `docs/PAPER_EVIDENCE.md` §6.
+
+## D-043 — Supervisor review: manuscript restructured (ADOPTED, 2026-12-03)
+- **Source:** the supervisor's comments on the Overleaf version (paper/CS_890_Humayoun/paper/), which also has redesigned Figs. 1 and 2.
+- **Structure:** 10 sections became 7, and 24 subsections became 17.
+  - System and threat model merged into "System Design and Threat Model", ordered deployment → threat model → agent design → channel, so threats come before the detailed design without forward references.
+  - Defenses moved into the Methodology as "Baseline defenses", with an explicit statement that no new defense is proposed and that R2 is not a proposed design.
+  - Calibration and preregistration shortened to two paragraphs; the defense-value rules moved there.
+  - Limitations and threats to validity moved into the Discussion (shortened; the scope paragraph merged into external validity).
+  - The RQ1 subsections were merged, and so were the RQ2 subsections; "Positioning" became a run-in paragraph.
+- **Abstract:** the dataset is named (AgriEdge, derived from Edge-IIoTset); cut from about 305 to about 250 words. No numbers changed; "no tested defense stopped it" kept, never "reduced to 55".
+- **Floats:** for each result shown both as a table and as a figure, only the clearer one is kept:
+  - RQ1: the figure (per-block before/after, both CIs, +5 margin); the table was removed, and McNemar moved into the caption.
+  - Audit: the table (carries local vs consultant accuracy; the figure title had an internal decision ID).
+  - Trust-boundary matrix: the table (level × regime with the preregistered rule column).
+  - The quota timeline figure stays (no table equivalent).
+  - 12 floats became 9.
+- **Restored in short form:** a containment sentence (in "Models and lab") and a Reproducibility paragraph with the public repository URL. The repository must be public before the paper is shared.
+- **Pending:** the supervisor's contribution rewording (point 4) and a float-placement pass on the compiled PDF.
