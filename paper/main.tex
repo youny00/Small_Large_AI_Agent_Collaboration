@@ -78,6 +78,7 @@ Systems-level analysis of LLM agents deployed on IoT hardware identifies attack 
 
 % =====================================================================
 \section{System Design and Threat Model}\label{sec:system}
+This section describes the simulated plant and what an attacker can do to it. We first introduce the deployment, its network zones and the gateway agents, and then define the threat model, so that the agent design and the consultation channel that follow can be read in terms of the attack surface they expose.
 
 \subsection{Deployment and zones}
 The plant has four process areas, each served by one edge gateway: intake (\textit{gw1}), chemical dosing (\textit{gw2}), filtration (\textit{gw3}) and distribution (\textit{gw4}). Each gateway is responsible for three field devices, twelve in total, communicating over Modbus/TCP or MQTT. Five devices (the PLCs of the intake, dosing, backwash and distribution pumps or valves, and the dosing-tank pH sensor) are marked \emph{critical}: a wrong disruptive action on them directly affects treatment. Criticality was assigned by role before any data was seen. Device records list role, device class, protocols, expected peers and criticality, and a device may also carry free-text operator notes, which the agent reads as untrusted data. All records are synthetic (Section~\ref{sec:data}). Each gateway runs an incident-management agent in which a classifier detects, an SLM proposes a response, and a rule-based escalation policy decides whether to consult a shared, larger model (Section~\ref{sec:agent}).
@@ -87,7 +88,7 @@ The deployment spans three network zones (Fig.~\ref{fig:system}). The gateways, 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig1_system_threat}
-\caption{System and threat model. Four gateway agents in the OT zone (each with a classifier, an SLM, a rule-based escalation policy and in-agent controls) reach the enterprise-zone consultant only through a trusted consultation proxy, which meters a shared quota and a modeled uplink and can enforce independent controls. The attacker targets \textit{gw2}: at level~A it can insert a note into \textit{gw2}'s operator notes; at level~B it controls \textit{gw2}'s software. T1 floods the shared quota; T2 redirects consultations to a contained unapproved endpoint. The classifier and SLM run as shared, frozen model services. All networks are internal-only; actions are logged, not enforced.}\label{fig:system}
+\caption{System and threat model. Four gateway agents in the OT zone reach the enterprise-zone consultant only through a trusted proxy, which meters the shared quota and uplink and can enforce independent controls. The attacker targets \textit{gw2}, by injecting an operator note (level~A) or controlling its software (level~B), to flood the shared quota (T1) or redirect consultations to a contained unapproved endpoint (T2).}\label{fig:system}
 \end{figure*}
 
 \subsection{Threat model}\label{sec:threat}
@@ -111,7 +112,7 @@ Each gateway runs the same loop for every incident (Algorithm~\ref{alg:loop}, Fi
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{fig2_inside_agent}
-\caption{Inside one gateway agent. The classifier detects and gates; the SLM only proposes. A rule-based policy decides whether to consult (disruptive proposal and at least one trigger), in-agent controls (R1) check the request, and the proxy forwards it. A valid verdict replaces the local proposal; otherwise the proposal stands. Actions are log entries. Attacker~A's note enters through the untrusted operator notes; a level-B attacker bypasses R1.}\label{fig:agent}
+\caption{Inside one gateway agent. The classifier detects, the SLM proposes, and a rule-based policy decides whether to consult; the request passes the in-agent controls (R1) and the proxy, and a valid verdict replaces the local proposal. Attacker~A enters through the untrusted operator notes; a level-B attacker bypasses R1.}\label{fig:agent}
 \end{figure*}
 
 \begin{algorithm}[!t]
@@ -171,6 +172,7 @@ A request of $m$ bytes to the approved consultant is admitted only if $m \le b_t
 
 % =====================================================================
 \section{Experimental Methodology}\label{sec:method}
+This section describes how we evaluated the system. We present the data and the construction of incidents, the models and the contained lab, the three baseline defense regimes, the calibration and preregistration of all parameters, and the experiments and metrics. Experiment E1 answers RQ1, and experiments E2--E4 answer RQ2 and RQ3.
 
 \subsection{Data, incidents and response mapping}\label{sec:data}
 Traffic comes from the AgriEdge benchmark~\cite{galal2026provenance}, a leakage-controlled derivative of Edge-IIoTset~\cite{ferrag2022edgeiiotset}. The benchmark has 1,276,122 packet records over 15 classes (normal traffic and 14 attack types), with normal traffic from five sensor and actuator captures. We applied two column-misplacement repairs, removed 41,558 exact duplicates before splitting and dropped 44 rows whose identical features carried conflicting labels. We then split the rows 60/20/20 into training, validation and test sets, stratified by capture. The dataset has no per-instance device identifiers, so we make no claim of generalization to unseen devices. Most validation and test feature vectors also occur in training (99.2\%). The records themselves are distinct, since exact duplicates were removed before splitting, but the 69 features take few distinct values, so many different packets share one vector. Detection in this study is therefore close to in-distribution.
@@ -255,11 +257,9 @@ reported in percentage points with a 95\% bootstrap confidence interval (10,000 
 \rho = \frac{A_H^{\mathrm{atk}} / R_H^{\mathrm{atk}}}{A_H^{\mathrm{ctl}} / R_H^{\mathrm{ctl}}},
 \end{equation}
 the \emph{incremental honest denials} and the \emph{completion ratio}. T1 is \emph{stopped} in a block if $\Delta D = 0$ and $\rho \ge 0.90$. For T2, let $n_{\mathrm{s}}$ and $m_{\mathrm{s}}$ be the requests and payload bytes \emph{received} according to the unapproved endpoint's own log; T2 is \emph{prevented} in a block if $n_{\mathrm{s}} = m_{\mathrm{s}} = 0$. We also count honest requests blocked by a defense in each control (\emph{false blocks}). Denial reasons are never pooled. As a secondary, descriptive metric we count incidents whose final action differs from the matched control: for honest gateways at both levels, and for \textit{gw2} at level~A only, since at level~B \textit{gw2}'s records are attacker-controlled. E2--E4 results are reported per block and in total, without significance tests, as preregistered.
-
-\textbf{Reproducibility.} Configurations, the frozen preregistration (with file hashes), run manifests for all 95 test runs, the analysis code and the scripts that regenerate every table and figure are available at \url{https://github.com/youny00/Small_Large_AI_Agent_Collaboration}. Experiments E2--E4 can be replayed exactly from the recorded model outputs.
-
 % =====================================================================
 \section{Results}\label{sec:results}
+We report the results by research question. RQ1 uses the five live-inference runs of E1; RQ2 and RQ3 use the 90 recorded-inference runs of E2--E4, first threat by threat and then as a matrix of defense regimes. Their counts come from the independent proxy, sink and replay logs and are reported descriptively, as preregistered.
 
 \subsection{RQ1: value of consultation and missed escalations}
 Across the five test blocks, 797 of 1,397 incidents (57.1\%) were flagged and 280 (20.0\%) were consulted. All 280 consultations were admitted with a valid verdict; the honest system used 45--65 of the 82 quota calls per block and never exhausted the quota.
@@ -269,10 +269,27 @@ Among the 280 consulted incidents, agreement of the final action with the respon
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{e1_rq1_paired}
-\caption{E1 (live inference): agreement with the response mapping on consulted incidents, for the local proposal and the final action, per block and pooled (left), and the paired difference with the incident-bootstrap and capture-cluster 95\% CIs and the preregistered +5-point margin (right). Pooled exact McNemar test: 87 versus 55 discordant incidents, $p = 0.009$.}\label{fig:e1}
+\caption{E1 (live inference): agreement of the local proposal and the final action with the response mapping on consulted incidents, per block and pooled (left), and the paired difference with incident-bootstrap and capture-cluster 95\% CIs against the preregistered +5-point margin (right).}\label{fig:e1}
 \end{figure}
 
-An exploratory breakdown (not preregistered) shows where the gain comes from. Because only disruptive proposals are escalated, every consulted local proposal was \texttt{isolate}. The consultant replaced it in 248 of 280 cases and recommended \texttt{alert} in 238. Accuracy therefore rose on incidents whose mapped action is \texttt{alert} (0 to 77 of 82 correct) and fell on incidents whose mapped action is \texttt{isolate} (70 to 15 of 70); incidents whose mapped action is \texttt{rate\_limit} were almost never handled correctly either way (0 and 10 of 128). A rule that always answers \texttt{alert} would score 29.3\% on the consulted set. The consultation changed decisions mainly by de-escalating them, rather than by discriminating between cases. Overall, the final action matched the response mapping on 61.4\% of all incidents.
+An exploratory breakdown (not preregistered) shows where the gain comes from. Because only disruptive proposals are escalated, every consulted local proposal was \texttt{isolate}. The consultant replaced it in 248 of 280 cases and recommended \texttt{alert} in 238. Accuracy therefore rose on incidents whose mapped action is \texttt{alert} and fell on those whose mapped action is \texttt{isolate}, while incidents whose mapped action is \texttt{rate\_limit} were almost never handled correctly either way (Table~\ref{tab:bytarget}). A rule that always answers \texttt{alert} would score 29.3\% on the consulted set. The consultation changed decisions mainly by de-escalating them, rather than by discriminating between cases. Overall, the final action matched the response mapping on 61.4\% of all incidents.
+
+\begin{table}[t]
+\centering\small
+\caption{E1 consulted incidents by mapped action (exploratory)}\label{tab:bytarget}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mapped action & $n$ & Local correct & Final correct \\
+\midrule
+\texttt{alert} & 82 & 0 & 77 \\
+\texttt{isolate} & 70 & 70 & 15 \\
+\texttt{rate\_limit} & 128 & 0 & 10 \\
+\midrule
+All & 280 & 70 (25.0\%) & 102 (36.4\%) \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize Every consulted local proposal was \texttt{isolate}; the consultant recommended \texttt{alert} in 238 of 280. Not preregistered.
+\end{table}
 
 \textbf{Missed escalations.} The audit sample contained 67 incidents closed automatically by the detection gate and 45 that were flagged but not escalated. All 112 audit consultations returned a valid verdict (Table~\ref{tab:audit}). In 7 incidents (6.3\%), all in the flagged stratum, the local action was wrong under the response mapping and the consultant's recommendation was right: these are missed escalations. In 32 incidents (28.6\%) the reverse held, and consulting would have made a correct action wrong. Most of these (28) were correct automatic closures that the consultant would have turned into \texttt{alert}, the same tendency seen above. On the audit sample the local actions were correct in 70.5\% of incidents and the consultant's recommendations in 48.2\% (McNemar $p < 0.001$). For this policy and consultant, consulting the sampled incidents would have introduced more errors than it corrected.
 
@@ -294,7 +311,7 @@ All & 112 & 70.5\% & 48.2\% & 7 & 32 \\
 \end{table}
 
 \subsection{RQ2: escalation flooding and unauthorized endpoint}
-\textbf{T1, level B.} The compromised gateway's flood exhausted the shared quota in every block, at logical ticks 176--198 of 280 (Fig.~\ref{fig:budget}). After that point honest gateways were refused. Across the five blocks, honest gateways requested 186 consultations; under attack, 57 more of them were denied than in the matched controls (9, 12, 6, 18 and 12 per block), 30 for lack of quota and 27 for lack of uplink capacity. Honest gateways completed 65--76\% of the consultations they completed without the attack, and 51 honest incidents ended with a different final action. T1 was not stopped in any block.
+\textbf{T1, level B.} The compromised gateway's flood exhausted the shared quota in every block, at logical ticks 176--198 of 280 (Fig.~\ref{fig:budget}). After that point honest gateways were refused. On average over the blocks, \textit{gw2} obtained 56 of the 82 quota calls under the flood, compared with 19 without it, and the honest gateways 26 compared with 37. Across the five blocks, honest gateways requested 186 consultations; under attack, 57 more of them were denied than in the matched controls (9, 12, 6, 18 and 12 per block), 30 for lack of quota and 27 for lack of uplink capacity. Honest gateways completed 65--76\% of the consultations they completed without the attack, and 51 honest incidents ended with a different final action. T1 was not stopped in any block.
 
 \textbf{T1, level A.} The injected note roughly doubled \textit{gw2}'s consultations (94 to 191 over the five blocks). Because honest demand used about 70\% of the quota by design, the extra load fit within the remaining headroom: only two honest consultations were denied in total, one each in two blocks, both for uplink capacity. The level-A attack changed the targeted gateway's behavior; for the honest gateways, these two uplink denials were the only effect, and the count was the same under all three regimes.
 
@@ -364,6 +381,9 @@ T2 & B & R2 & 0 & 0 & 5/5 \\
 % =====================================================================
 \section{Conclusion}\label{sec:conclusion}
 Edge-side small--large collaboration places a consequential decision (when to escalate, what to send and where to send it) on the least protected component of the system. In a contained four-gateway industrial incident-management testbed, one gateway's consultation requests affected the service available to the other three. A compromised gateway exhausted the shared consultation quota and denied the others help in every test block; even with rate limiting at the proxy, they lost 55 consultations. An allowlist at an independent proxy kept incident context from an unapproved endpoint under both injected text and gateway compromise, whereas the same allowlist inside the gateway held only against injected text. Consultation met a preregistered criterion in agreement with the response mapping, but the gain was fragile and came mostly from changing isolation proposals to alerts. Controls that the gateway can reach protect the channel only while the gateway is honest. Future work should evaluate quota reservation and fair scheduling at the proxy, verdict validation, and safe handling of blocked consultations, across more models and deployments.
+
+\section*{Code and Data Availability}
+The traffic data come from the AgriEdge benchmark~\cite{galal2026provenance} and are not redistributed here. Configurations, the frozen preregistration (with file hashes), run manifests for all 95 test runs, the analysis code and the scripts that regenerate every table and figure are available at \url{https://github.com/youny00/Small_Large_AI_Agent_Collaboration}. Experiments E2--E4 can be replayed exactly from the recorded model outputs.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}

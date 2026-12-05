@@ -310,3 +310,15 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
   - 12 floats became 9.
 - **Restored in short form:** a containment sentence (in "Models and lab") and a Reproducibility paragraph with the public repository URL. The repository must be public before the paper is shared.
 - **Pending:** the supervisor's contribution rewording (point 4) and a float-placement pass on the compiled PDF.
+
+## D-044 Section introductions, shorter captions, RQ1 breakdown table (ADOPTED, 2026-12-05)
+- **Section introductions:** Sections III, IV and V now open with a short paragraph before their first subsection (supervisor's suggestion).
+- **Captions:** the Fig. 1 and Fig. 2 captions were cut to three sentences each. The Fig. 3 caption no longer repeats the McNemar result, which the RQ1 text already reports.
+- **New table:** "E1 consulted incidents by mapped action (exploratory)", with alert 0→77/82, isolate 70→15/70 and rate_limit 0→10/128. These are the D-037 numbers that were previously given only in the text; the paragraph now points to the table. Labeled "not preregistered".
+- **New sentence in RQ2 (T1, level B):** mean quota share per block, with gw2 at 56 calls under the flood versus 19 without, and the honest gateways at 26 versus 37. Recounted from the proxy logs: gw2 281/94 admitted and honest 129/186 over the five blocks (T1_B_R0 vs CTRL_R0). This is the content of results/figures/e2_admitted_by_gateway, given as a sentence, not a figure.
+- **Not added:** the per-block T1/T2 tables (paper/tables/e2_t1_per_block, e3_t2_per_block). Table IV already aggregates them, and the per-block ranges are in the text and footnote. Adding them would re-crowd the results pages that the supervisor flagged.
+
+## D-045 Code and Data Availability section; repository stays private (ADOPTED, 2026-12-05)
+- The supervisor asked for the "Reproducibility" paragraph to move out of Section IV-E. It is now an unnumbered "Code and Data Availability" section after the Conclusion, before the references.
+- The supervisor decided the GitHub repository stays private for now. The section still gives the repository URL (user's decision, 2026-12-05). Readers cannot open it until the repository is made public.
+- The user deleted the PNG copies of Figs. 1-2 from the GitHub repository (2026-12-05, commits 3f7940b and e2d9454). The paper uses the PDF versions. Older PNG versions remain in the repository history; revisit this before any public release.
