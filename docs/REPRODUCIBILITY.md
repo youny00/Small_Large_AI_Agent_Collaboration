@@ -57,6 +57,8 @@ sh scripts/dev.sh python scripts/make_tables.py
 sh scripts/analysis.sh python scripts/make_figures.py
 ```
 
+**Rerun prefix length matters.** The run id (`<RUN_PREFIX>_<SCENARIO>_s<SEED>`) is part of every consultation request, so it counts toward the payload bytes that the modeled uplink meters. To replay a reported run exactly, use a prefix of the same length as `test`, i.e. 4 characters (for example `redo`). Example: on 2026-12-06 a rerun of `T1_B_R0` on seed 11 used the prefix `repro`, which made every request 1 byte larger. Near uplink saturation, that moved one honest denial (gw3 at tick 153: 10 honest denials instead of 9; gw2 admitted 54 instead of 53). The rest of the 183-request proxy sequence was identical. The matched control `CTRL_R0` was reproduced exactly.
+
 Every lab run is verified by `scripts/verify_run.py` (called by `run_lab.sh`; 18–19 checks: completeness, log-only actions, config unchanged during run, proxy/sink/consultant reconciliation, containment probes). `run_matrix.sh` stops at the first failed verification. Analysis scripts refuse unverified, ineligible, dirty-tree or mocked runs.
 
 ## 4. What reproduces exactly, and what was checked
@@ -68,6 +70,8 @@ Every lab run is verified by `scripts/verify_run.py` (called by `run_lab.sh`; 18
 | Offline replay of all 5 E1 blocks from recorded SLM outputs | 1,397/1,397 local and final actions; 280/280 consultant prompt SHA-256 (`results/summaries/test/e1_audit_prompts.replay.json`) |
 | Config digest across all 95 test runs | single digest `sha256:a318a595…` (`results/summaries/test/run_index.csv`) |
 | Commits | E1 at `ac21922` (freeze tag); matrix at `b2f883b`; frozen files unchanged between them |
+| Hands-on rerun by the author (2026-12-06) | tests 154/154; freeze 14/14; full analysis rebuilt from the 95 run logs with no change to any `.csv`/`.json` and byte-identical `.png` figures (`.svg` differ only in date stamp and random element ids); offline E1 replay 1,397/1,397 actions, 280/280 prompts; lab reruns `redo_CTRL_R0_s11` and `redo_T1_B_R0_s11` (recorded inference) give metrics identical to the `test_` runs, apart from the run id and the cache/live provenance counter |
+| Fresh live E1 rerun, block 11 (2026-12-06, `INFERENCE_CACHE=off`, same host) | `redo_E1_BASE_s11` vs `test_E1_BASE_s11`: all 174 SLM calls and all 45 consultant calls served live; 0 differences in SLM prompts or raw outputs, consultant prompts or raw outputs, local actions, escalation decisions and final actions (280/280). Comparison: `sh scripts/dev.sh python -I scripts/compare_e1_runs.py test_E1_BASE_s11 redo_E1_BASE_s11` |
 
 Fresh live reruns on a different machine or Ollama build may differ in individual model outputs (CPU inference is expected but not guaranteed to be bit-identical); the recorded cache (`results/cache/`, not in Git) lets the E2–E4 matrix be replayed exactly.
 
