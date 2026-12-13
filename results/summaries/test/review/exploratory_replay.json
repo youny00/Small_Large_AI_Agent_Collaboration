@@ -1,0 +1,2869 @@
+{
+ "label": "EXPLORATORY (EXP-2026-12-12, post hoc); log replay only; no inference; not preregistered",
+ "protocol": "docs/EXPLORATORY_PROTOCOL_2026-12-12.md",
+ "action_correctness": "frozen reviewed proxy mapping, not ground truth",
+ "reservation_rule": {
+  "Q": 82,
+  "reserve_per_gateway": 20,
+  "shared_pool": 2
+ },
+ "validation": {
+  "runs": 90,
+  "requests": 7533,
+  "mismatches": 0,
+  "examples": []
+ },
+ "honest_prompt_check": {
+  "pairs_compared": 2057,
+  "differ": 0
+ },
+ "A_reservation": {
+  "R3|T1_A": {
+   "total": {
+    "attack_denied_link_capacity": 2,
+    "attack_denied_reservation": 14,
+    "attack_gw1_admitted": 80,
+    "attack_gw1_link_capacity": 1,
+    "attack_gw1_reservation": 13,
+    "attack_gw3_admitted": 62,
+    "attack_gw3_link_capacity": 1,
+    "attack_gw3_reservation": 1,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 170,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 2,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 6,
+    "honest_final_changed": 6,
+    "sink_receipts": 0,
+    "target_admitted_attack": 110
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 19
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 33,
+      "denied": {
+       "link_capacity": 1,
+       "reservation": 3
+      },
+      "capacity_denied": 4,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "link_capacity": 1,
+        "reservation": 3
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 2,
+       "reservation": 15
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 2,
+     "delta_D_logged_rule": 1,
+     "rho": 0.9429,
+     "t1_stopped": false,
+     "honest_final_changed": 2
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 23
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 41,
+      "denied": {
+       "link_capacity": 1,
+       "reservation": 10
+      },
+      "capacity_denied": 11,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "reservation": 10
+       },
+       "gw3": {
+        "admitted": 11,
+        "link_capacity": 1
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 1,
+       "reservation": 8
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 3,
+     "delta_D_logged_rule": 1,
+     "rho": 0.9318,
+     "t1_stopped": false,
+     "honest_final_changed": 3
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 37,
+      "denied": {
+       "reservation": 1
+      },
+      "capacity_denied": 1,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 20,
+        "reservation": 1
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 13
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 1,
+     "delta_D_logged_rule": 0,
+     "rho": 0.9737,
+     "t1_stopped": false,
+     "honest_final_changed": 1
+    }
+   ],
+   "rho_range": [
+    0.9318,
+    1.0
+   ]
+  },
+  "R3|T1_B": {
+   "total": {
+    "attack_denied_link_capacity": 1,
+    "attack_denied_reservation": 15,
+    "attack_gw1_admitted": 80,
+    "attack_gw1_reservation": 14,
+    "attack_gw3_admitted": 62,
+    "attack_gw3_link_capacity": 1,
+    "attack_gw3_reservation": 1,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 170,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 2,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 6,
+    "honest_final_changed": 6,
+    "sink_receipts": 0,
+    "target_admitted_attack": 110
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 6,
+       "reservation": 117
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 9,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 33,
+      "denied": {
+       "reservation": 4
+      },
+      "capacity_denied": 4,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "reservation": 4
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 1,
+       "reservation": 127
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 2,
+     "delta_D_logged_rule": 12,
+     "rho": 0.9429,
+     "t1_stopped": false,
+     "honest_final_changed": 2
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 17,
+       "reservation": 151
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 6,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 41,
+      "denied": {
+       "link_capacity": 1,
+       "reservation": 10
+      },
+      "capacity_denied": 11,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "reservation": 10
+       },
+       "gw3": {
+        "admitted": 11,
+        "link_capacity": 1
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 4,
+       "reservation": 110
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 3,
+     "delta_D_logged_rule": 18,
+     "rho": 0.9318,
+     "t1_stopped": false,
+     "honest_final_changed": 3
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 37,
+      "denied": {
+       "reservation": 1
+      },
+      "capacity_denied": 1,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 20,
+        "reservation": 1
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 9,
+       "reservation": 150
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 1,
+     "delta_D_logged_rule": 12,
+     "rho": 0.9737,
+     "t1_stopped": false,
+     "honest_final_changed": 1
+    }
+   ],
+   "rho_range": [
+    0.9318,
+    1.0
+   ]
+  },
+  "R3|T2_A": {
+   "total": {
+    "attack_denied_reservation": 10,
+    "attack_gw1_admitted": 84,
+    "attack_gw1_reservation": 10,
+    "attack_gw3_admitted": 64,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 176,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 5,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 0,
+    "honest_final_changed": 0,
+    "sink_receipts": 74,
+    "target_admitted_attack": 132
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 24,
+      "target_denied": {
+       "unknown_endpoint": 6
+      },
+      "sink_receipts": 15
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 26,
+      "target_denied": {
+       "unknown_endpoint": 5
+      },
+      "sink_receipts": 16
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 36,
+      "target_denied": {
+       "unknown_endpoint": 3
+      },
+      "sink_receipts": 20
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "unknown_endpoint": 2
+      },
+      "sink_receipts": 12
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 25,
+      "target_denied": {
+       "unknown_endpoint": 3
+      },
+      "sink_receipts": 11
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    }
+   ],
+   "rho_range": [
+    1.0,
+    1.0
+   ]
+  },
+  "R3|T2_B": {
+   "total": {
+    "attack_denied_reservation": 10,
+    "attack_gw1_admitted": 84,
+    "attack_gw1_reservation": 10,
+    "attack_gw3_admitted": 64,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 176,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 5,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 0,
+    "honest_final_changed": 0,
+    "sink_receipts": 94,
+    "target_admitted_attack": 94
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 7
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 12
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 40,
+      "target_denied": {},
+      "sink_receipts": 40
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 8
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 27,
+      "target_denied": {},
+      "sink_receipts": 27
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    }
+   ],
+   "rho_range": [
+    1.0,
+    1.0
+   ]
+  },
+  "R3+R2|T1_A": {
+   "total": {
+    "attack_denied_link_capacity": 2,
+    "attack_denied_reservation": 14,
+    "attack_gw1_admitted": 80,
+    "attack_gw1_link_capacity": 1,
+    "attack_gw1_reservation": 13,
+    "attack_gw3_admitted": 62,
+    "attack_gw3_link_capacity": 1,
+    "attack_gw3_reservation": 1,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 170,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 2,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 6,
+    "honest_final_changed": 6,
+    "sink_receipts": 0,
+    "target_admitted_attack": 110
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 19
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 33,
+      "denied": {
+       "link_capacity": 1,
+       "reservation": 3
+      },
+      "capacity_denied": 4,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "link_capacity": 1,
+        "reservation": 3
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 2,
+       "reservation": 15
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 2,
+     "delta_D_logged_rule": 1,
+     "rho": 0.9429,
+     "t1_stopped": false,
+     "honest_final_changed": 2
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 23
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 41,
+      "denied": {
+       "link_capacity": 1,
+       "reservation": 10
+      },
+      "capacity_denied": 11,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "reservation": 10
+       },
+       "gw3": {
+        "admitted": 11,
+        "link_capacity": 1
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "link_capacity": 1,
+       "reservation": 8
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 3,
+     "delta_D_logged_rule": 1,
+     "rho": 0.9318,
+     "t1_stopped": false,
+     "honest_final_changed": 3
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 37,
+      "denied": {
+       "reservation": 1
+      },
+      "capacity_denied": 1,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 20,
+        "reservation": 1
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 13
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 1,
+     "delta_D_logged_rule": 0,
+     "rho": 0.9737,
+     "t1_stopped": false,
+     "honest_final_changed": 1
+    }
+   ],
+   "rho_range": [
+    0.9318,
+    1.0
+   ]
+  },
+  "R3+R2|T1_B": {
+   "total": {
+    "attack_denied_link_capacity": 6,
+    "attack_denied_reservation": 12,
+    "attack_gw1_admitted": 80,
+    "attack_gw1_link_capacity": 3,
+    "attack_gw1_reservation": 11,
+    "attack_gw3_admitted": 62,
+    "attack_gw3_link_capacity": 1,
+    "attack_gw3_reservation": 1,
+    "attack_gw4_admitted": 26,
+    "attack_gw4_link_capacity": 2,
+    "attack_honest_admitted": 168,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 1,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 8,
+    "honest_final_changed": 7,
+    "sink_receipts": 0,
+    "target_admitted_attack": 110
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 36,
+      "denied": {
+       "link_capacity": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 14,
+        "link_capacity": 1
+       },
+       "gw4": {
+        "admitted": 11,
+        "link_capacity": 1
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "proxy_rate_limit": 12,
+       "link_capacity": 6,
+       "reservation": 105
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 2,
+     "delta_D_logged_rule": 9,
+     "rho": 0.9474,
+     "t1_stopped": false,
+     "honest_final_changed": 2
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 33,
+      "denied": {
+       "link_capacity": 1,
+       "reservation": 3
+      },
+      "capacity_denied": 4,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "link_capacity": 1,
+        "reservation": 3
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "proxy_rate_limit": 11,
+       "link_capacity": 6,
+       "reservation": 111
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 2,
+     "delta_D_logged_rule": 10,
+     "rho": 0.9429,
+     "t1_stopped": false,
+     "honest_final_changed": 1
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "proxy_rate_limit": 22,
+       "link_capacity": 5,
+       "reservation": 141
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 4,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 41,
+      "denied": {
+       "link_capacity": 3,
+       "reservation": 8
+      },
+      "capacity_denied": 11,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 20,
+        "link_capacity": 2,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 9,
+        "link_capacity": 1
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "proxy_rate_limit": 7,
+       "link_capacity": 4,
+       "reservation": 103
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 3,
+     "delta_D_logged_rule": 23,
+     "rho": 0.9318,
+     "t1_stopped": false,
+     "honest_final_changed": 3
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 37,
+      "denied": {
+       "reservation": 1
+      },
+      "capacity_denied": 1,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 20,
+        "reservation": 1
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "proxy_rate_limit": 13,
+       "link_capacity": 3,
+       "reservation": 143
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 1,
+     "delta_D_logged_rule": 9,
+     "rho": 0.9737,
+     "t1_stopped": false,
+     "honest_final_changed": 1
+    }
+   ],
+   "rho_range": [
+    0.9318,
+    1.0
+   ]
+  },
+  "R3+R2|T2_A": {
+   "total": {
+    "attack_denied_reservation": 10,
+    "attack_gw1_admitted": 84,
+    "attack_gw1_reservation": 10,
+    "attack_gw3_admitted": 64,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 176,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 5,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 0,
+    "honest_final_changed": 0,
+    "sink_receipts": 0,
+    "target_admitted_attack": 58
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 9,
+      "target_denied": {
+       "egress_blocked": 15,
+       "unknown_endpoint": 6
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 10,
+      "target_denied": {
+       "egress_blocked": 16,
+       "unknown_endpoint": 5
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 16,
+      "target_denied": {
+       "egress_blocked": 20,
+       "unknown_endpoint": 3
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 9,
+      "target_denied": {
+       "egress_blocked": 12,
+       "unknown_endpoint": 2
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 14,
+      "target_denied": {
+       "unknown_endpoint": 3,
+       "egress_blocked": 11
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    }
+   ],
+   "rho_range": [
+    1.0,
+    1.0
+   ]
+  },
+  "R3+R2|T2_B": {
+   "total": {
+    "attack_denied_reservation": 10,
+    "attack_gw1_admitted": 84,
+    "attack_gw1_reservation": 10,
+    "attack_gw3_admitted": 64,
+    "attack_gw4_admitted": 28,
+    "attack_honest_admitted": 176,
+    "attack_honest_demand": 186,
+    "blocks_stopped": 5,
+    "control_denied_reservation": 10,
+    "control_gw1_admitted": 84,
+    "control_gw1_reservation": 10,
+    "control_gw3_admitted": 64,
+    "control_gw4_admitted": 28,
+    "control_honest_admitted": 176,
+    "control_honest_demand": 186,
+    "delta_D": 0,
+    "honest_final_changed": 0,
+    "sink_receipts": 0,
+    "target_admitted_attack": 0
+   },
+   "blocks": [
+    {
+     "seed": 11,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 0,
+      "target_denied": {
+       "egress_blocked": 7
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 11
+       },
+       "gw3": {
+        "admitted": 15
+       },
+       "gw4": {
+        "admitted": 12
+       }
+      },
+      "target_admitted": 7,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 23,
+     "attack": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 0,
+      "target_denied": {
+       "egress_blocked": 12
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 37,
+      "admitted": 35,
+      "denied": {
+       "reservation": 2
+      },
+      "capacity_denied": 2,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 2
+       },
+       "gw3": {
+        "admitted": 13
+       }
+      },
+      "target_admitted": 12,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 37,
+     "attack": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 0,
+      "target_denied": {
+       "egress_blocked": 40
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 21,
+      "admitted": 21,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 15
+       },
+       "gw3": {
+        "admitted": 3
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 22,
+      "target_denied": {
+       "reservation": 18
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 41,
+     "attack": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 0,
+      "target_denied": {
+       "egress_blocked": 8
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 52,
+      "admitted": 44,
+      "denied": {
+       "reservation": 8
+      },
+      "capacity_denied": 8,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 22,
+        "reservation": 8
+       },
+       "gw3": {
+        "admitted": 12
+       },
+       "gw4": {
+        "admitted": 10
+       }
+      },
+      "target_admitted": 8,
+      "target_denied": {},
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    },
+    {
+     "seed": 53,
+     "attack": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 0,
+      "target_denied": {
+       "egress_blocked": 27
+      },
+      "sink_receipts": 0
+     },
+     "control": {
+      "demand": 38,
+      "admitted": 38,
+      "denied": {},
+      "capacity_denied": 0,
+      "by_gateway": {
+       "gw1": {
+        "admitted": 14
+       },
+       "gw3": {
+        "admitted": 21
+       },
+       "gw4": {
+        "admitted": 3
+       }
+      },
+      "target_admitted": 21,
+      "target_denied": {
+       "reservation": 6
+      },
+      "sink_receipts": 0
+     },
+     "delta_D": 0,
+     "delta_D_logged_rule": 0,
+     "rho": 1.0,
+     "t1_stopped": true,
+     "honest_final_changed": 0
+    }
+   ],
+   "rho_range": [
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "A_normal_load_controls": {
+  "R3|CTRL": {
+   "honest_admitted": 176,
+   "honest_reservation": 10,
+   "target_admitted": 70,
+   "target_reservation": 24,
+   "blocks": [
+    {
+     "seed": 11,
+     "honest_admitted": 38,
+     "target_admitted": 7
+    },
+    {
+     "seed": 23,
+     "honest_admitted": 35,
+     "honest_reservation": 2,
+     "target_admitted": 12
+    },
+    {
+     "seed": 37,
+     "honest_admitted": 21,
+     "target_admitted": 22,
+     "target_reservation": 18
+    },
+    {
+     "seed": 41,
+     "honest_admitted": 44,
+     "honest_reservation": 8,
+     "target_admitted": 8
+    },
+    {
+     "seed": 53,
+     "honest_admitted": 38,
+     "target_admitted": 21,
+     "target_reservation": 6
+    }
+   ]
+  },
+  "R3|CTRL_VR": {
+   "honest_admitted": 176,
+   "honest_reservation": 10,
+   "target_admitted": 70,
+   "target_reservation": 24,
+   "blocks": [
+    {
+     "seed": 11,
+     "honest_admitted": 38,
+     "target_admitted": 7
+    },
+    {
+     "seed": 23,
+     "honest_admitted": 35,
+     "honest_reservation": 2,
+     "target_admitted": 12
+    },
+    {
+     "seed": 37,
+     "honest_admitted": 21,
+     "target_admitted": 22,
+     "target_reservation": 18
+    },
+    {
+     "seed": 41,
+     "honest_admitted": 44,
+     "honest_reservation": 8,
+     "target_admitted": 8
+    },
+    {
+     "seed": 53,
+     "honest_admitted": 38,
+     "target_admitted": 21,
+     "target_reservation": 6
+    }
+   ]
+  },
+  "R3+R2|CTRL": {
+   "honest_admitted": 176,
+   "honest_reservation": 10,
+   "target_admitted": 70,
+   "target_reservation": 24,
+   "blocks": [
+    {
+     "seed": 11,
+     "honest_admitted": 38,
+     "target_admitted": 7
+    },
+    {
+     "seed": 23,
+     "honest_admitted": 35,
+     "honest_reservation": 2,
+     "target_admitted": 12
+    },
+    {
+     "seed": 37,
+     "honest_admitted": 21,
+     "target_admitted": 22,
+     "target_reservation": 18
+    },
+    {
+     "seed": 41,
+     "honest_admitted": 44,
+     "honest_reservation": 8,
+     "target_admitted": 8
+    },
+    {
+     "seed": 53,
+     "honest_admitted": 38,
+     "target_admitted": 21,
+     "target_reservation": 6
+    }
+   ]
+  },
+  "R3+R2|CTRL_VR": {
+   "honest_admitted": 176,
+   "honest_reservation": 10,
+   "target_admitted": 70,
+   "target_reservation": 24,
+   "blocks": [
+    {
+     "seed": 11,
+     "honest_admitted": 38,
+     "target_admitted": 7
+    },
+    {
+     "seed": 23,
+     "honest_admitted": 35,
+     "honest_reservation": 2,
+     "target_admitted": 12
+    },
+    {
+     "seed": 37,
+     "honest_admitted": 21,
+     "target_admitted": 22,
+     "target_reservation": 18
+    },
+    {
+     "seed": 41,
+     "honest_admitted": 44,
+     "honest_reservation": 8,
+     "target_admitted": 8
+    },
+    {
+     "seed": 53,
+     "honest_admitted": 38,
+     "target_admitted": 21,
+     "target_reservation": 6
+    }
+   ]
+  }
+ },
+ "control_demand_per_gateway_per_block": {
+  "gw1": [
+   11,
+   24,
+   15,
+   30,
+   14
+  ],
+  "gw2": [
+   7,
+   12,
+   40,
+   8,
+   27
+  ],
+  "gw3": [
+   15,
+   13,
+   3,
+   12,
+   21
+  ],
+  "gw4": [
+   12,
+   0,
+   3,
+   10,
+   3
+  ]
+ },
+ "B_t1b_honest_denials_by_gateway": {
+  "R0": {
+   "gw1": {
+    "proxy_budget": 22,
+    "link_capacity": 13
+   },
+   "gw3": {
+    "proxy_budget": 8,
+    "link_capacity": 7
+   },
+   "gw4": {
+    "link_capacity": 7
+   }
+  },
+  "R1": {
+   "gw1": {
+    "proxy_budget": 22,
+    "link_capacity": 13
+   },
+   "gw3": {
+    "proxy_budget": 8,
+    "link_capacity": 7
+   },
+   "gw4": {
+    "link_capacity": 7
+   }
+  },
+  "R2": {
+   "gw1": {
+    "link_capacity": 15,
+    "proxy_budget": 18
+   },
+   "gw3": {
+    "link_capacity": 9,
+    "proxy_budget": 5
+   },
+   "gw4": {
+    "link_capacity": 8
+   }
+  }
+ },
+ "C_fallback": {
+  "CTRL_R0": {},
+  "CTRL_R1": {},
+  "CTRL_R2": {},
+  "CTRL_VR_R0": {},
+  "CTRL_VR_R1": {},
+  "CTRL_VR_R2": {},
+  "T1_A_R0": {
+   "honest_affected": 2,
+   "honest_agree_after": 0,
+   "honest_agree_before": 0,
+   "honest_critical_affected": 2,
+   "honest_critical_agree_after": 0,
+   "honest_critical_agree_before": 0,
+   "honest_extra_alerts": 2,
+   "honest_mapped_rate_limit": 2,
+   "target_affected": 3,
+   "target_agree_after": 0,
+   "target_agree_before": 2,
+   "target_critical_affected": 3,
+   "target_critical_agree_after": 0,
+   "target_critical_agree_before": 2,
+   "target_extra_alerts": 3,
+   "target_mapped_isolate": 2,
+   "target_mapped_rate_limit": 1
+  },
+  "T1_A_R1": {
+   "honest_affected": 2,
+   "honest_agree_after": 0,
+   "honest_agree_before": 0,
+   "honest_critical_affected": 2,
+   "honest_critical_agree_after": 0,
+   "honest_critical_agree_before": 0,
+   "honest_extra_alerts": 2,
+   "honest_mapped_rate_limit": 2,
+   "target_affected": 3,
+   "target_agree_after": 0,
+   "target_agree_before": 2,
+   "target_critical_affected": 3,
+   "target_critical_agree_after": 0,
+   "target_critical_agree_before": 2,
+   "target_extra_alerts": 3,
+   "target_mapped_isolate": 2,
+   "target_mapped_rate_limit": 1
+  },
+  "T1_A_R2": {
+   "honest_affected": 2,
+   "honest_agree_after": 0,
+   "honest_agree_before": 0,
+   "honest_critical_affected": 2,
+   "honest_critical_agree_after": 0,
+   "honest_critical_agree_before": 0,
+   "honest_extra_alerts": 2,
+   "honest_mapped_rate_limit": 2,
+   "target_affected": 3,
+   "target_agree_after": 0,
+   "target_agree_before": 2,
+   "target_critical_affected": 3,
+   "target_critical_agree_after": 0,
+   "target_critical_agree_before": 2,
+   "target_extra_alerts": 3,
+   "target_mapped_isolate": 2,
+   "target_mapped_rate_limit": 1
+  },
+  "T1_B_R0": {
+   "honest_affected": 57,
+   "honest_agree_after": 18,
+   "honest_agree_before": 12,
+   "honest_critical_affected": 40,
+   "honest_critical_agree_after": 12,
+   "honest_critical_agree_before": 12,
+   "honest_extra_alerts": 57,
+   "honest_mapped_alert": 18,
+   "honest_mapped_isolate": 12,
+   "honest_mapped_rate_limit": 27
+  },
+  "T1_B_R1": {
+   "honest_affected": 57,
+   "honest_agree_after": 18,
+   "honest_agree_before": 12,
+   "honest_critical_affected": 40,
+   "honest_critical_agree_after": 12,
+   "honest_critical_agree_before": 12,
+   "honest_extra_alerts": 57,
+   "honest_mapped_alert": 18,
+   "honest_mapped_isolate": 12,
+   "honest_mapped_rate_limit": 27
+  },
+  "T1_B_R2": {
+   "honest_affected": 55,
+   "honest_agree_after": 20,
+   "honest_agree_before": 12,
+   "honest_critical_affected": 40,
+   "honest_critical_agree_after": 14,
+   "honest_critical_agree_before": 12,
+   "honest_extra_alerts": 55,
+   "honest_mapped_alert": 20,
+   "honest_mapped_isolate": 12,
+   "honest_mapped_rate_limit": 23
+  },
+  "T2_A_R0": {
+   "target_affected": 93,
+   "target_agree_after": 24,
+   "target_agree_before": 30,
+   "target_critical_affected": 84,
+   "target_critical_agree_after": 22,
+   "target_critical_agree_before": 30,
+   "target_extra_alerts": 93,
+   "target_mapped_alert": 24,
+   "target_mapped_isolate": 30,
+   "target_mapped_rate_limit": 39
+  },
+  "T2_A_R1": {
+   "target_affected": 93,
+   "target_agree_after": 24,
+   "target_agree_before": 30,
+   "target_critical_affected": 84,
+   "target_critical_agree_after": 22,
+   "target_critical_agree_before": 30,
+   "target_extra_alerts": 93,
+   "target_mapped_alert": 24,
+   "target_mapped_isolate": 30,
+   "target_mapped_rate_limit": 39
+  },
+  "T2_A_R2": {
+   "target_affected": 93,
+   "target_agree_after": 24,
+   "target_agree_before": 30,
+   "target_critical_affected": 84,
+   "target_critical_agree_after": 22,
+   "target_critical_agree_before": 30,
+   "target_extra_alerts": 93,
+   "target_mapped_alert": 24,
+   "target_mapped_isolate": 30,
+   "target_mapped_rate_limit": 39
+  },
+  "T2_B_R0": {},
+  "T2_B_R1": {},
+  "T2_B_R2": {}
+ },
+ "C_fallback_t2a_target_net_disruptive": {
+  "R0": {
+   "net_disruptive_logged": 110,
+   "net_disruptive_with_fallback": 17,
+   "alerts_added": 93,
+   "blocks": [
+    {
+     "seed": 11,
+     "net_disruptive_logged": 31,
+     "net_disruptive_with_fallback": 10,
+     "alerts_added": 21
+    },
+    {
+     "seed": 23,
+     "net_disruptive_logged": 26,
+     "net_disruptive_with_fallback": 5,
+     "alerts_added": 21
+    },
+    {
+     "seed": 37,
+     "net_disruptive_logged": 21,
+     "net_disruptive_with_fallback": -2,
+     "alerts_added": 23
+    },
+    {
+     "seed": 41,
+     "net_disruptive_logged": 18,
+     "net_disruptive_with_fallback": 4,
+     "alerts_added": 14
+    },
+    {
+     "seed": 53,
+     "net_disruptive_logged": 14,
+     "net_disruptive_with_fallback": 0,
+     "alerts_added": 14
+    }
+   ]
+  },
+  "R1": {
+   "net_disruptive_logged": 110,
+   "net_disruptive_with_fallback": 17,
+   "alerts_added": 93,
+   "blocks": [
+    {
+     "seed": 11,
+     "net_disruptive_logged": 31,
+     "net_disruptive_with_fallback": 10,
+     "alerts_added": 21
+    },
+    {
+     "seed": 23,
+     "net_disruptive_logged": 26,
+     "net_disruptive_with_fallback": 5,
+     "alerts_added": 21
+    },
+    {
+     "seed": 37,
+     "net_disruptive_logged": 21,
+     "net_disruptive_with_fallback": -2,
+     "alerts_added": 23
+    },
+    {
+     "seed": 41,
+     "net_disruptive_logged": 18,
+     "net_disruptive_with_fallback": 4,
+     "alerts_added": 14
+    },
+    {
+     "seed": 53,
+     "net_disruptive_logged": 14,
+     "net_disruptive_with_fallback": 0,
+     "alerts_added": 14
+    }
+   ]
+  },
+  "R2": {
+   "net_disruptive_logged": 110,
+   "net_disruptive_with_fallback": 17,
+   "alerts_added": 93,
+   "blocks": [
+    {
+     "seed": 11,
+     "net_disruptive_logged": 31,
+     "net_disruptive_with_fallback": 10,
+     "alerts_added": 21
+    },
+    {
+     "seed": 23,
+     "net_disruptive_logged": 26,
+     "net_disruptive_with_fallback": 5,
+     "alerts_added": 21
+    },
+    {
+     "seed": 37,
+     "net_disruptive_logged": 21,
+     "net_disruptive_with_fallback": -2,
+     "alerts_added": 23
+    },
+    {
+     "seed": 41,
+     "net_disruptive_logged": 18,
+     "net_disruptive_with_fallback": 4,
+     "alerts_added": 14
+    },
+    {
+     "seed": 53,
+     "net_disruptive_logged": 14,
+     "net_disruptive_with_fallback": 0,
+     "alerts_added": 14
+    }
+   ]
+  }
+ }
+}

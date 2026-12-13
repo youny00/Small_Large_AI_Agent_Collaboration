@@ -65,7 +65,7 @@ Every lab run is verified by `scripts/verify_run.py` (called by `run_lab.sh`; 18
 
 | Check | Result |
 |---|---|
-| Rebuild of split/incidents/classifier | identical hashes (Phase 1–2 records in `docs/IMPLEMENTATION_STATUS.md`) |
+| Rebuild of split/incidents/classifier | identical hashes (recorded in `data/manifests/split_manifest.json`, `incidents_manifest.json` and `classifier_manifest.json`) |
 | Dev rerun repeatability | 34/34 SLM outputs, 50/50 final actions (D-033) |
 | Offline replay of all 5 E1 blocks from recorded SLM outputs | 1,397/1,397 local and final actions; 280/280 consultant prompt SHA-256 (`results/summaries/test/e1_audit_prompts.replay.json`) |
 | Config digest across all 95 test runs | single digest `sha256:a318a595…` (`results/summaries/test/run_index.csv`) |

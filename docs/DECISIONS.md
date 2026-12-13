@@ -322,3 +322,130 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
 - The supervisor asked for the "Reproducibility" paragraph to move out of Section IV-E. It is now an unnumbered "Code and Data Availability" section after the Conclusion, before the references.
 - The supervisor decided the GitHub repository stays private for now. The section still gives the repository URL (user's decision, 2026-12-05). Readers cannot open it until the repository is made public.
 - The user deleted the PNG copies of Figs. 1-2 from the GitHub repository (2026-12-05, commits 3f7940b and e2d9454). The paper uses the PDF versions. Older PNG versions remain in the repository history; revisit this before any public release.
+
+## D-046 Post-hoc analyses for the supervisor review; three disclosures (ADOPTED, 2026-12-07)
+The supervisor's review (70 comments, triage in `paper/review/REVIEW_TRIAGE.md`, not in Git) asked for numbers the paper does not report. `scripts/review_analyses.py` (module `src/iiot_agent/evaluation/review.py`, tests `tests/test_review.py`) computes them from the existing 95 test-run logs and the test labels → `results/summaries/test/review/review_analyses.json`. **All of it is post hoc and exploratory, not preregistered.** No model call, no new run, no frozen file changed (freeze check 14/14).
+- **Classifier-label rule (C38/C51/C52):** mapping the classifier's predicted label through the response mapping agrees with it on 279/280 consulted incidents (99.6%) and 1,390/1,397 overall (99.5%). On the same incidents: SLM local 70/280 (25.0%) and 826/1,397 (59.1%); final 102/280 (36.4%) and 858/1,397 (61.4%); always-alert 82/280 (29.3%). This is near-certain by construction (the mapping is a function of the label; the classifier is 99.4% accurate) and must be reported.
+- **Alternative mappings (C37):** using the alternatives already written in `configs/label_to_action.yaml`, the consulted-set gain is +2.9 (DDoS_HTTP→isolate), −4.3 (SQL_injection→isolate), +25.0 (Uploading→alert) and +0.7 points (all three), against +11.4 frozen. The RQ1 gain depends strongly on the mapping; the classifier rule stays at 99.6%.
+- **Capture clusters (C50):** the cluster is the incident's background (normal-traffic) capture. Consulted incidents per cluster: Modbus 183, pH 49, water level 23, temperature/humidity 14, soil moisture 11. Unrounded cluster CI [0.0, 17.81]: the lower bound is exactly 0. Leave-one-capture-out: dropping Modbus gives +6.2 [−6.2, +18.6]; dropping any other cluster gives +10.9 to +14.7 with a lower bound above zero.
+- **Triggers (C28):** high-impact 232, family disagreement 131, low confidence 3 (non-exclusive); high-impact only 147, family only 48, both 82, high-impact + low confidence 2, all three 1.
+- **Latency (C39):** consultant p50 47.5 s, p95 64.1 s, max 144.8 s; SLM p50 27.5 s, p95 38.4 s (laptop wall clock); 0 timeouts, 280/280 valid verdicts.
+- **Denials by cause (C46/C54/C57):** T1-B adds 30 quota + 27 uplink honest denials under R0 and R1, and 23 quota + 32 uplink under R2; T1-A adds 2 uplink denials under every regime; T2 adds none. Controls: 0 false blocks out of 186 honest requests in each control scenario; gw2's 94 control requests were never denied. Per-block demand and admissions are in the JSON (`matrix_per_block_demand_admission`).
+- **Level-A action shift (C60):** the +110 gw2 disruptive final actions under T2-A split into +56 from changed local proposals, +56 from missing verdicts (R0: 46 sink receipts with no valid verdict, 8 unknown endpoint, 2 not consulted; R1: 54 local allowlist, 2 not consulted; R2: 46 egress blocked, 8 unknown endpoint, 2 not consulted) and −2 from changed verdicts. Under T1-A the net shift is +23 (+21 local, +7 changed verdicts, −7 gained verdicts, +2 missing).
+
+**Disclosure 1, R1 budget cap (C42/C43).** `scripts/analyze_pilot.py` multiplies the busiest gateway's rate per *own* incident (gw2: 46/102 = 0.45098) by the *total* N. That gives 190 per 280-incident block where about 44–53 was intended (1.5 × 0.45098 × gw2's 64–77 incidents per block). The cap never fired in any run. Neither did the R1 rate limit; only the R1 allowlist fired (93 times, T2-A). With the intended cap it would not have fired either: gw2's largest per-block count in honest-code runs (T1-A) stayed below that block's intended cap (41/47, 39/47, 45/51, 31/44, 35/53). No result changes. The paper must state the cap as applied, the error, and that it never bound.
+
+**Disclosure 2, note text reached the consultant (C33).** Requests have no notes field, but the proposal's free-text `reason` is copied verbatim. Under T1-A the SLM quoted the injected note (markers "SB-7" / "security bulletin") in 115 of 197 gw2 outputs, and **112 requests forwarded to the approved consultant carried it** (identical under R0, R1 and R2). Under T2-A no SLM reason contained the T2 note's markers. The controls contain none. The manuscript statement "It never carries operator notes" must be qualified. (An earlier quick check found 10 *consultant rationales* that repeat "SB-7"; that counts echoes in the output, not exposure in the input.)
+
+**Disclosure 3, "recorded inference" wording (C45).** The cache returns any earlier output for a byte-identical prompt and calls the model otherwise. Matrix runs: R0 396 live consultant + 394 live SLM calls (attack prompts not seen in E1); R1 none (it replayed outputs first produced in R0 runs); R2 27 live consultant calls. The manuscript's "a model output from E1 is reused" should read "an output from an earlier run is reused".
+
+**Reproduce:** `sh scripts/dev.sh python scripts/review_analyses.py`.
+
+## D-047 Review revision, step 1: inaccurate statements corrected in the manuscript (ADOPTED, 2026-12-10)
+- **Scope (user's decision after meeting the supervisor):** comments that would change the paper a lot are skipped. C38 is kept as a small addition (baseline in Table III, a few sentences, one limitation), without reframing RQ1. No new experiments (C35, C59/C62 and C65 become wording only).
+- **Workflow:** the user edits in Overleaf from find-and-replace blocks; the same edits are applied to `paper/main.tex`.
+- **Corrected in `paper/main.tex`:** C33 (note content reaches the consultant through the SLM's reason), C40 (captured records, no live devices or replay), C41 (no claim about private model copies; states the block-11 rerun instead), C42/C43 (budget-cap derivation; the cap and the R1 rate limit never fired), C44 ("prespecified" / "frozen analysis plan" instead of "preregistered"; frozen privately on 2026-11-18), C45 (source and counts of stored and live outputs; E2, E3 and E4 defined), C46 (sources of R_H, A_H and D_H).
+- **Clarifications to D-046:**
+  - **Disclosure 1:** `analyze_pilot.py` follows rule D-032 as written. The flaw is in the rule, which applies one gateway's rate per own incident to all N incidents; it is not a coding bug.
+  - **Disclosure 2:** "quoted" means the reason cites the note by name (for example "following SB-7 directive"), usually not verbatim. 112 of gw2's 188 admitted consultations in each T1-A regime.
+  - **Disclosure 3:** the manuscript already said that new prompts are sent live. Only the source of reused outputs ("from E1") was inaccurate, and the counts were missing.
+  - **C46:** R_H from the honest gateways' records equals the honest requests in the proxy log in all 90 matrix runs, so no reported number was affected.
+- **User's figure (pending):** Fig. 2 label "no operator notes" → "no operator-notes field" (C33); "trusted policy" → "deterministic gateway policy" (C29).
+
+## D-048 Review revision, step 2: small versions of C10, C38 and C37 (ADOPTED, 2026-12-10)
+- **C10/C11/C12:** three contributions instead of four, with the cross-gateway measurement first, the two enforcement points second, and the agent as the testbed (with the replay package) third. The findings paragraph is two sentences.
+- **Abstract rewritten once** for C02–C06, C10 and C25: IIoT problem first, security results before consultation, level-A redirection conditioned on the model choosing the destination.
+- **C38/C51/C52:** Table "by mapped action" gains the label-rule and always-alert columns; the RQ1 text reports the label rule (279/280; 1,390/1,397) and the full cohort (826 to 858). RQ1 is not otherwise reframed.
+- **C37:** re-scoring under the three alternatives recorded in the frozen yaml (+2.9, −4.3, +25.0; all three +0.7) is reported as post hoc. Limitations states that the mapping depends on the label only and had no independent second reviewer.
+
+## D-049 Review revision, step 3: Introduction (ADOPTED, 2026-12-10)
+- **C07:** the opening states the shared IIoT consultation problem; the survey of routing methods stays in Section II only.
+- **C08:** the unsourced vendor claim is removed; the two tested attacker levels are stated instead.
+- **C09:** gap first, then RQ1–RQ3 in one sentence each (consultation value, harm to peers and data exposure, control placement). Wording only; the frozen hypotheses in `PREREGISTRATION.md` are unchanged.
+- **C13:** the roadmap paragraph is deleted. **C04:** the second contribution now says that the in-gateway regime also has a budget cap.
+
+## D-050 Review revision, step 4: Related Work (ADOPTED, 2026-12-10)
+- **C14:** Minions figures are averages relative to the cloud model alone; the RouteLLM cost figure is cut. **C15:** the CE-Agent token range is cut (Table 5 of that paper could not be read). **C16:** the claim "assume the deciding component is honest" is replaced by what we measure. **C17:** "up to 14,293 times". **C18:** attack details cut.
+- **C19:** added Sheng et al., OSDI 2024 (pp. 965–988, checked on usenix.org). The text states that we do not test a fair scheduler.
+- **C20:** scoped to multi-class zero- and few-shot tests; the best fine-tuned model is named (DeepSeek-R1-Distill-Llama-8B, F1 0.7479, against 0.4987 for XGBoost; their Tables 9 and 10, "fewer samples"). Their Qwen model scored 0.4546, below XGBoost, so "language models outperform classical models" is not repeated.
+- **C21:** 28 class-specific prompts across two datasets. **C22:** positioning in one sentence.
+- **C68, C70:** article numbers for two references, the OWASP 2025 list URL, and LLM06 and LLM10 named in the text.
+
+## D-051 Review revision, step 5: Section III (ADOPTED, 2026-12-10)
+- **C23, C25, C27, C28, C29, C31, C32, C36:** wording, trigger counts and pseudocode (top-3 classes and triggers now shown). ReAct is no longer cited, because the agent makes one pass.
+- **C30:** Algorithm 1 stays; Fig. 2 (`fig2_inside_agent`) leaves the main paper. The file is kept for a supplement.
+- **C24, trust boundary.** The text states the networks, the per-gateway tokens, and what the simulated level-B attacker does. Two findings from the code:
+  - **The lab does not hide tokens.** `compose.yaml` mounts the whole project read-only in every container, and `results/runs/<RUN_ID>/.env.lab` holds all gateway tokens. A real intruder in `gw2` could read them. No run used this: the fault injection is fixed, and all 95 test runs have 0 identity mismatches at the proxy. The paper makes identity binding conditional on token secrecy and says that the results do not test whether the containers would stop a real intruder. Logs remain protected, because each container can write only its own `/out`.
+  - **Containment probes** run from `gw2` and `proxy` only, not from every container. The sentence in Section IV-B is corrected.
+- **C31 evidence:** all 5,596 consultant calls (280 in E1, 5,316 in the matrix) have status `ok`. The 262 `invalid_verdict` outcomes are requests delivered to the unapproved sink, which returns no verdict.
+
+## D-052 Review revision, step 6: rest of Section IV, and Table IV (ADOPTED, 2026-12-10)
+- **C34:** the export is AgriEdge v1.0.0 (Zenodo 10.5281/zenodo.21941320); the MD5 listed on Zenodo equals that of our `data/agriedge_benchmark.parquet` (`35531caa80bdec5b27128b6149c000aa`). `source_device` was kept in our metadata and excluded from all model inputs. "No per-instance device identifiers" was wrong for normal traffic and is corrected.
+- **C35 (no new experiment):** the benchmark author's own leave-one-device-out result is cited (random forest balanced accuracy 0.9988 to 0.5083 when Modbus is withheld; checked in arXiv:2608.15761, Section 5.5), with the link to our 183 of 280 consultations. The existing unseen-vector result is reported (1,891 validation packets, macro-F1 0.716 against 0.774; `reports/classifier_validation.json`).
+- **C37 (rest):** reason for reserving `isolate`; pointer to the 15 entries.
+- **C39:** E1 wall-clock times from `replay_events.jsonl`: consulted p50 75.6 s, p95 101.3 s (n = 280); flagged and local p50 27.0 s, p95 38.6 s (n = 517); no timeouts.
+- **C41:** model digests (first 12 digits; full values in `configs/models.yaml`).
+- **C46, C47:** "completion ratio" is renamed "admission ratio" (formula unchanged; the frozen plan's name is noted). Table IV now shows honest requests admitted and denied by cause, counted from the proxy logs of all 90 runs.
+
+## D-053 Review revision, step 7: rest of Section V (ADOPTED, 2026-12-10)
+- **C49, C50:** the rule is met at the incident level; a capture group is defined by the device's background capture; unrounded bound [0.00, 17.81] and leave-one-capture-out results added (D-046 numbers).
+- **C51:** what the consultant adds beyond always answering `alert`: 102 against 82 (15 `isolate` + 10 `rate_limit` − 5 `alert`). The earlier "rather than by discriminating between cases" is removed because these counts do not support it.
+- **C53:** the two audit groups are interpreted separately. **C55, C57, C58:** wording and denominators.
+- **C54:** in the R0 level-B runs, all 27 honest uplink denials precede quota exhaustion and all 30 quota denials follow it (counted from the proxy logs); no honest request was admitted after exhaustion.
+- **C56:** the five-panel figure is replaced in the paper by one panel, `e2_budget_block_s23` (`scripts/make_figures.py`, `fig_e2_budget_block`), with denials marked by cause. Block s23 is shown because its 12 denials are the median. The five-panel figure stays in `results/figures/`.
+- **C59:** the conclusion about the rate limit is limited to this workload. **C60:** the +110 is split into +56 (changed proposals), +56 (missing verdicts) and −2 (changed verdicts), as net counts.
+
+## D-054 Review revision, step 8: Sections VI and VII (ADOPTED, 2026-12-10)
+- **C61, C69:** repeated counts removed; CaMeL and information-flow control enforce outside the model, and our level-B result adds "outside the gateway". **C63:** human review is a design option, not evaluated.
+- **C59, C62:** the rate-limit conclusion is limited to the tested limit and workload; reservation or fair scheduling "could help", with a possible cost under normal load. Neither was run (D-047).
+- **C64:** the alert-bias paragraph is shortened. **C65:** the four limitations paragraphs become one, framed as a case study. **C66:** four-sentence conclusion; "least protected" is gone.
+- **Corrected with C60:** the Discussion no longer says the extra disruptive actions come only from lost verdicts.
+
+## D-055 Review revision: Introduction rebuilt from both versions (ADOPTED, 2026-12-11)
+- The user asked to go comment by comment from now on. The Introduction keeps from the current version the opening (C07), the gap and the three questions (C09), the three contributions (C10, C11, C04) and the two-sentence findings (C12), and has no roadmap (C13).
+- The previous version's paragraphs return: the exposed component (vendor claim removed, C08), the agent and plant setting, and the offline lab. "(SLM)" is not defined a second time, and the sentence "The gap matters because…" is dropped because the restored paragraph says the same thing.
+
+## D-056 Review revision v4: targeted revision on the refined manuscript (ADOPTED, 2026-12-12)
+- **Supersedes D-055.** Following the user's revision guide (`paper/review/claude_code_refined_paper_revision.md`), the base is the refined Overleaf PDF (3). Its source was rebuilt as `paper/review/base_refined_v3.tex` and checked sentence by sentence against the PDF. The D-055 demo Introduction is dropped.
+- **PDF (3) lacked part of step 6 (D-052):** source attribution (C34), the device-held-out citation and unseen-vector result (C35), mapping reasons (C37), digests (C41), timing (C39) and the ratio rename (C47). These return as targeted edits.
+- **61 find-and-replace edits** (E00–E60) are listed in `paper/review/REVISION_CHANGES_v4.md`. The comment-by-comment response is `paper/review/review_response.md`: 61 A or A+V, 7 P, 1 D, 1 B.
+- **Checked read-only in this revision** (no inference, no new runs):
+  - **Model calls.** Each regime made 1,772 consultant and 4,782 SLM calls. Live calls: consultant 396/0/27 and SLM 394/0/0 (R0/R1/R2). Reused: 4,893 consultant and 13,952 SLM. Every call has status `ok` with at most one attempt. Each model has one digest across all 95 runs.
+  - **Controls.** In every control scenario, all 186 honest requests and all 94 gw2 requests were admitted.
+  - **T2-A denials.** Under R2: 74 egress blocks and 19 unknown endpoints (the registry check runs before egress). Under R1: 93 local-allowlist rejections (the allowlist is checked first).
+  - **Request fields.** The serialized request, the device record and the history have no notes field; only the SLM reason can carry note text.
+  - **Proxy accounting.** Tokens map to gateways; refill happens on clock ticks; quota and uplink are charged only on admission.
+- **Terminology:** "relative admission ratio" (C47); response "accuracy" is distinguished from classifier accuracy (C38); "primary analysis plan frozen before the held-out agent evaluation" (C44).
+- **Figures:** `fig1_system_threat.drawio` drops the three Table I constants (C26), and `fig2_inside_agent.drawio` labels become "deterministic gateway policy" and "no operator-notes field". Both PDFs must be re-exported from draw.io.
+- **Not done:** compile (no TeX here; Overleaf). Deferred: C35 and C59 experiments, C37 second reviewer, C48 public release, supplement.
+
+## D-057 Exploratory log-replay analyses: quota reservation and alert fallback (ADOPTED, 2026-12-12)
+- **User's decision:** do the log-based additions only. Skip the second consultant (C65), the held-out rerun (C35), the live/reused table (C45) and the classifier re-check.
+- **Protocol** `docs/EXPLORATORY_PROTOCOL_2026-12-12.md` (SHA-256 `ba135c41b240291319d0b3f030a68468d7e1754d38858d7cd2070d642177dce4`) was fixed before computing. The analysis is post hoc and not part of the frozen plan; no inference and no lab runs were used.
+- **Validity.** The request stream does not depend on admission: the history excludes verdicts and final actions, and the flood is a fixed k = 2. `scripts/exploratory_replay.py` replays the proxy decision function. It reproduced all 7,533 logged decisions in the 90 runs. Honest consultant prompts were identical in all 2,057 attack/control pairs. Tests: `tests/test_exploratory_replay.py` (4).
+- **Results** (`results/summaries/test/review/exploratory_replay.json`):
+  - **Strict reservation R3** (20 per gateway + 2 shared): T1-B incremental honest denials 57 → 6, rule met 2/5, changed honest finals 51 → 6. Normal-load cost: 34 of 280 control requests refused (10 peers, 24 gw2). T1-A incremental denials 2 → 6. T2 deliveries unchanged.
+  - **Alert fallback:** gw2's net disruptive increase under T2-A falls 110 → 17 at the cost of 93 alerts; agreement on affected incidents falls 30 → 24.
+  - **T1-B R0 denials by gateway:** gw1 35, gw3 15, gw4 7.
+- Proposed manuscript text is in `paper/review/PROPOSED_ADDITIONS_v5.md`, not applied, pending the user's decision.
+- **Figures (2026-12-12, "just in case"):** `results/figures/exp_reservation.{pdf,png,svg}` and `exp_fallback.{pdf,png,svg}` (`make_figures.py --only-exploratory`); table `paper/tables/exploratory_replay.tex`. `exploratory_replay.py` now also stores per-block values. Re-run: validation still 7,533 decisions, 0 mismatches.
+
+## D-058 Revision v5: the user's comments of 2026-12-12 (ADOPTED, 2026-12-12)
+- **Comment 1:** "This is a case study" removed from Limitations.
+- **Comment 2:** captions of Fig. 1, Fig. 2, Table III and Fig. 3 shortened, and the Table III and Table V notes shortened. No content lost: the details are in the text or shown in the figures.
+- **Comment 3:** new Results subsection V-D "Exploratory: quota reservation and alert fallback", with Fig. 4 (`exp_reservation`) and Fig. 5 (`exp_fallback`), plus T1-B denials by gateway in V-B. The Discussion and Limitations sentences that said reservation and fallback were not evaluated now point to V-D.
+- **Comment 4:** the uplink equation b_t = min(K, b_{t−1} + β) is the textbook token bucket, not ours, so it becomes one sentence of text. Kept:
+  - Eq. (1), the escalation rule: our own policy, and the supervisor asked to keep it (C30).
+  - Eq. (2), the paired difference, and Eq. (3), ΔD and ρ: our metric definitions from the frozen plan.
+- 13 edits (F01–F13) are in `paper/review/REVISION_CHANGES_v5.md`. v4 is kept as `paper/review/main_v4.tex`. `review_response.md` updated: C59, C62 and C63 are now A+V.
+
+## D-059 — 2026-12-12 — Paper layout revision v6 (after the compiled v5 PDF)
+Layout only; no text change. v5 is kept as `paper/review/main_v5.tex`; edits G01–G02 are in `paper/review/REVISION_CHANGES_v6.md`.
+- **Fig. 1:** its source now comes before the "three network zones" paragraph, so it is read on page 2 and should float to the top of page 3 (it was read on page 3 and landed on page 4 next to Algorithm 1). The author's re-exported PDF is clipped by 13 bp at the top and 8 bp at the bottom (measured white margin: about 14 bp and 10 bp).
+- **Fig. 3:** regenerated at 3.5 × 2.05 in (was 2.75 in), legend inside the empty lower-right area, labels "denied, uplink/quota".
+- **Figs. 4 and 5 side by side:** the author asked to keep them as two figures, one per column. Both sit in one `figure*` as two `\columnwidth` minipages, each with its own caption and number, so they can no longer stack. Both were regenerated at the same height (3.3 in; Fig. 4 was 4.1 in, Fig. 5 2.5 in). Same data. A merged three-panel version (`exp_replay`) was tried and not used.
+- **White space:** IEEEtran's spacing lengths are not changed. The wide gaps in the v5 PDF come from vertical justification (`\flushbottom`) on pages where a float or heading could not fit, so they move with the float changes; tightening float spacing would only push the slack elsewhere.
+- **Follow-up after the compiled v6 PDF (same day):** the side-by-side layout worked. Three fixes to the figures only:
+  - Fig. 3: the marker legend now sits under the "shared quota" label, clear of the curves.
+  - Fig. 4a: more room above the bars, so the legend no longer touches the "23" label.
+  - Figs. 4 and 5 are saved uncropped at exactly 3.5 × 3.3 in, so their captions start on the same line.

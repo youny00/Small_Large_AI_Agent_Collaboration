@@ -180,6 +180,34 @@ def fig_e2_budget() -> None:
     save(fig, "e2_budget_timeline")
 
 
+def fig_e2_budget_block(seed: int = 23) -> None:
+    """One-column version for the main paper (review comment C56): one block, honest R0 denials split by cause.
+    Block s23 is shown because its 12 incremental R0 denials are the median of the five blocks."""
+    series = (("T1_B_R0", "flood, R0", C2, "--"), ("T1_B_R2", "flood, R2", C3, ":"), ("CTRL_R0", "no attack", C1, "-"))
+    fig, ax = plt.subplots(figsize=(3.5, 2.05))
+    for scen, lab, col, ls in series:
+        m = json.loads((RUNS / f"test_{scen}_s{seed}/metrics.json").read_text())
+        off, n, quota, tl = m["offset"], m["n_incidents"], m["shared_call_budget"], m["budget_timeline"]
+        ax.step([0] + [t - off for t, _ in tl] + [n], [0] + [u for _, u in tl] + [tl[-1][1]], where="post",
+                color=col, ls=ls, lw=1.7, label=lab, zorder=3)
+    ax.axhline(quota, color=INK2, lw=0.8, zorder=1)
+    ax.text(3, quota - 2, f"shared quota ({quota})", fontsize=8, color=INK2, va="top")
+    prox = jl(RUNS / f"test_T1_B_R0_s{seed}/proxy_events.jsonl")
+    for reason, lab, y, marker, face in (("link_capacity", "uplink", 89, "o", "white"), ("proxy_budget", "quota", 96, "v", INK)):
+        xs = [p["logical_tick"] - off for p in prox if p["authenticated_gateway"] != "gw2" and p["denial_reason"] == reason]
+        ax.scatter(xs, [y] * len(xs), marker=marker, s=22, facecolor=face, edgecolor=INK, linewidth=1, zorder=4,
+                   clip_on=False, label=f"denied, {lab} ({len(xs)})")
+    ax.set(xlabel="logical tick in block", ylabel="shared quota used (calls)", xlim=(0, n), ylim=(0, 100),
+           yticks=range(0, 81, 20))
+    h, l_ = ax.get_legend_handles_labels()
+    lines = ax.legend(h[:3], l_[:3], loc="lower right", fontsize=6.8, handlelength=1.8, labelspacing=0.25,
+                      borderpad=0.1, borderaxespad=0.2, frameon=False)
+    ax.add_artist(lines)
+    ax.legend(h[3:], l_[3:], loc="upper left", bbox_to_anchor=(0.0, 0.73), fontsize=6.8, handlelength=1.2,
+              labelspacing=0.25, borderpad=0.1, borderaxespad=0.2, frameon=False)
+    _save_with_pdf(fig, f"e2_budget_block_s{seed}")
+
+
 def fig_e2_by_gateway() -> None:
     fig, axs = plt.subplots(1, 2, figsize=(7.2, 2.5), sharey=True)
     for ax, scen, title in ((axs[0], "CTRL_R0", "no attack (R0)"), (axs[1], "T1_B_R0", "T1 level B (R0)")):
@@ -235,7 +263,139 @@ def fig_e4(agg: dict) -> None:
     save(fig, "e4_defense_matrix")
 
 
+def _save_with_pdf(fig, name: str, exact: bool = False) -> None:
+    # exact=True keeps the PDF at its figsize (no tight crop), so figures set side by side have equal heights
+    with plt.rc_context({"savefig.bbox": "standard"} if exact else {}):
+        fig.savefig(FIG / f"{name}.pdf")
+    save(fig, name)
+
+
+def _bar_labels(ax, xs, vals, dy=0.4, fs=6.5):
+    for x, v in zip(xs, vals):
+        ax.text(x, v + dy if v >= 0 else v - dy, f"{v}", ha="center", va="bottom" if v >= 0 else "top",
+                fontsize=fs, color=INK2)
+
+
+def fig_exp_reservation() -> None:
+    """EXP-2026-12-12 (post hoc log replay; C59/C62): strict per-gateway quota reservation R3.
+    (a) incremental honest denials per block under the level-B flood; (b) requests R3 refuses without attack."""
+    o = json.loads((TEST / "review/exploratory_replay.json").read_text())
+    r3, r32 = o["A_reservation"]["R3|T1_B"]["blocks"], o["A_reservation"]["R3+R2|T1_B"]["blocks"]
+    series = ((([b["delta_D_logged_rule"] for b in r3]), "R0, shared quota", C2, None),
+              (([b["delta_D_logged_rule"] for b in r32]), "R2, proxy rate limit", C3, None),
+              (([b["delta_D"] for b in r3]), "R3, reservation", C1, None),
+              (([b["delta_D"] for b in r32]), "R3 + R2", "white", "////"))
+    fig, (a, b) = plt.subplots(2, 1, figsize=(3.5, 3.3), gridspec_kw={"height_ratios": [1.3, 1]})
+    w, xs = 0.19, range(len(SEEDS))
+    for k, (vals, lab, col, hatch) in enumerate(series):
+        pos = [x + (k - 1.5) * (w + 0.02) for x in xs]
+        a.bar(pos, vals, width=w, color=col, hatch=hatch, edgecolor=C1 if hatch else col, linewidth=0.8,
+              label=f"{lab} ({sum(vals)})", zorder=3)
+        _bar_labels(a, pos, vals)
+    a.set(ylabel="incremental honest\ndenials", xticks=list(xs), xticklabels=[f"s{s}" for s in SEEDS], ylim=(0, 43), yticks=range(0, 31, 10))
+    a.set_title("(a) level-B flood (T1-B)", loc="left", fontsize=8.5)
+    a.legend(loc="upper left", fontsize=7, ncol=2, handlelength=1.2, columnspacing=0.8)
+    nl = o["A_normal_load_controls"]["R3|CTRL"]["blocks"]
+    peers, tgt = [x.get("honest_reservation", 0) for x in nl], [x.get("target_reservation", 0) for x in nl]
+    b.bar(xs, peers, width=0.45, color=INK2, label=f"three peers ({sum(peers)} of 186)", zorder=3)
+    b.bar(xs, tgt, width=0.45, bottom=peers, color="white", hatch="////", edgecolor=INK2, linewidth=0.8,
+          label=f"gw2 ({sum(tgt)} of 94)", zorder=3)
+    _bar_labels(b, xs, [p + t for p, t in zip(peers, tgt)])
+    b.set(ylabel="refused requests", xlabel="test block (seed)", xticks=list(xs),
+          xticklabels=[f"s{s}" for s in SEEDS], ylim=(0, 30))
+    b.set_title("(b) no attack: requests refused by R3", loc="left", fontsize=8.5)
+    b.legend(loc="upper left", fontsize=7, handlelength=1.2)
+    fig.tight_layout(h_pad=0.8, pad=0.2)
+    _save_with_pdf(fig, "exp_reservation", exact=True)
+
+
+def fig_exp_fallback() -> None:
+    """EXP-2026-12-12 (post hoc log replay; C63): alert fallback for gw2 under T2 at level A (same in R0/R1/R2)."""
+    o = json.loads((TEST / "review/exploratory_replay.json").read_text())
+    bl = o["C_fallback_t2a_target_net_disruptive"]["R0"]["blocks"]
+    series = (("net_disruptive_logged", "net disruptive increase, as logged", INK2, None, INK2),
+              ("net_disruptive_with_fallback", "same, with alert fallback", C1, None, C1),
+              ("alerts_added", "alerts added by the fallback", "white", "////", INK2))
+    fig, ax = plt.subplots(figsize=(3.5, 3.3))
+    w, xs = 0.26, range(len(SEEDS))
+    for k, (key, lab, col, hatch, edge) in enumerate(series):
+        vals = [b[key] for b in bl]
+        pos = [x + (k - 1) * (w + 0.02) for x in xs]
+        ax.bar(pos, vals, width=w, color=col, hatch=hatch, edgecolor=edge, linewidth=0.8,
+               label=f"{lab} ({sum(vals)})", zorder=3)
+        _bar_labels(ax, pos, vals)
+    ax.axhline(0, color=INK2, lw=0.8)
+    ax.set(ylabel="gw2 incidents vs. control", xlabel="test block (seed)", xticks=list(xs),
+           xticklabels=[f"s{s}" for s in SEEDS], ylim=(-6, 40))
+    ax.legend(loc="upper right", fontsize=7, handlelength=1.2)
+    fig.tight_layout(pad=0.2)
+    _save_with_pdf(fig, "exp_fallback", exact=True)
+
+
+def fig_exp_replay() -> None:
+    """Full-width version for the paper (v6): reservation (a, b) and alert fallback (c) side by side in one figure*.
+    Same data and encodings as fig_exp_reservation and fig_exp_fallback."""
+    o = json.loads((TEST / "review/exploratory_replay.json").read_text())
+    r3, r32 = o["A_reservation"]["R3|T1_B"]["blocks"], o["A_reservation"]["R3+R2|T1_B"]["blocks"]
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.16, 2.3), gridspec_kw={"width_ratios": [1.6, 0.85, 1.25]})
+    xs, ticks = range(len(SEEDS)), [f"s{s}" for s in SEEDS]
+    series = (([x["delta_D_logged_rule"] for x in r3], "R0", C2, None),
+              ([x["delta_D_logged_rule"] for x in r32], "R2", C3, None),
+              ([x["delta_D"] for x in r3], "R3", C1, None),
+              ([x["delta_D"] for x in r32], "R3 + R2", "white", "////"))
+    w = 0.19
+    for k, (vals, lab, col, hatch) in enumerate(series):
+        pos = [x + (k - 1.5) * (w + 0.02) for x in xs]
+        a.bar(pos, vals, width=w, color=col, hatch=hatch, edgecolor=C1 if hatch else col, linewidth=0.8,
+              label=f"{lab} ({sum(vals)})", zorder=3)
+        _bar_labels(a, pos, vals, dy=0.3, fs=6)
+    a.set(ylabel="incremental honest denials", xticks=list(xs), xticklabels=ticks, ylim=(0, 29),
+          xlabel="test block (seed)")
+    a.set_title("(a) T1-B: honest denials", loc="left", fontsize=8.5)
+    a.legend(loc="upper left", fontsize=6.8, ncol=4, handlelength=1.1, columnspacing=0.6, handletextpad=0.4,
+             frameon=False)
+    nl = o["A_normal_load_controls"]["R3|CTRL"]["blocks"]
+    peers, tgt = [x.get("honest_reservation", 0) for x in nl], [x.get("target_reservation", 0) for x in nl]
+    b.bar(xs, peers, width=0.55, color=INK2, label=f"peers ({sum(peers)}/186)", zorder=3)
+    b.bar(xs, tgt, width=0.55, bottom=peers, color="white", hatch="////", edgecolor=INK2, linewidth=0.8,
+          label=f"gw2 ({sum(tgt)}/94)", zorder=3)
+    _bar_labels(b, xs, [p + t for p, t in zip(peers, tgt)], dy=0.3, fs=6)
+    b.set(ylabel="requests refused by R3", xlabel="test block (seed)", xticks=list(xs), xticklabels=ticks,
+          ylim=(0, 29))
+    b.set_title("(b) no attack: R3 cost", loc="left", fontsize=8.5)
+    b.legend(loc="upper left", fontsize=6.8, handlelength=1.1, labelspacing=0.3, frameon=False)
+    bl = o["C_fallback_t2a_target_net_disruptive"]["R0"]["blocks"]
+    fseries = (("net_disruptive_logged", "logged", INK2, None, INK2),
+               ("net_disruptive_with_fallback", "fallback", C1, None, C1),
+               ("alerts_added", "alerts", "white", "////", INK2))
+    w = 0.26
+    for k, (key, lab, col, hatch, edge) in enumerate(fseries):
+        vals = [x[key] for x in bl]
+        pos = [x + (k - 1) * (w + 0.02) for x in xs]
+        c.bar(pos, vals, width=w, color=col, hatch=hatch, edgecolor=edge, linewidth=0.8,
+              label=f"{lab} ({sum(vals)})", zorder=3)
+        _bar_labels(c, pos, vals, dy=0.5, fs=6)
+    c.axhline(0, color=INK2, lw=0.8)
+    c.set(ylabel="gw2 disruptive increase", xlabel="test block (seed)", xticks=list(xs), xticklabels=ticks,
+          ylim=(-6, 46))
+    c.set_title("(c) T2-A: alert fallback, gw2", loc="left", fontsize=8.5)
+    c.legend(loc="upper right", fontsize=6.8, handlelength=1.1, labelspacing=0.3, frameon=False)
+    for ax in (a, b, c):
+        ax.tick_params(axis="x", labelsize=7.5)
+    fig.tight_layout(w_pad=0.5)
+    _save_with_pdf(fig, "exp_replay")
+
+
 def main() -> int:
+    if "--only-exploratory" in sys.argv:
+        fig_exp_reservation()
+        fig_exp_fallback()
+        fig_exp_replay()
+        return 0
+    if "--only-paper-v6" in sys.argv:
+        fig_e2_budget_block()
+        fig_exp_replay()
+        return 0
     import pandas as pd
     import yaml
     e1 = json.loads((TEST / "e1_rq1.json").read_text())
@@ -247,6 +407,7 @@ def main() -> int:
     fig_e1_by_target(mapping, labels)
     fig_e1_audit(e1)
     fig_e2_budget()
+    fig_e2_budget_block()
     fig_e2_by_gateway()
     fig_e4(agg)
     return 0

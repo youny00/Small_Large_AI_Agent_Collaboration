@@ -2,4 +2,6 @@
 *.sh text eol=lf
 *.py text eol=lf
 # Keep hashed/authoritative inputs byte-identical (source_inventory.json). Must come last: later lines win.
+docs/sources/** -text
+Preliminary[[:space:]]Experiments/** -text
 data/manifests/** -text

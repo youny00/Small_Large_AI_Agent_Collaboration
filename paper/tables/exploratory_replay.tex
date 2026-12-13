@@ -1,0 +1,20 @@
+% EXP-2026-12-12 (post hoc log replay; docs/EXPLORATORY_PROTOCOL_2026-12-12.md).
+% Source: results/summaries/test/review/exploratory_replay.json (scripts/exploratory_replay.py).
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Exploratory log replay (post hoc): quota reservation under T1}\label{tab:replay}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Threat & Proxy rule & Honest admitted & $\Delta D$ & Rule met & Finals changed \\
+ & & (attack / control) & & (blocks) & (honest) \\
+\midrule
+T1-B & shared quota (R0) & 129 / 186 & 57 & 0/5 & 51 \\
+T1-B & reservation (R3) & 170 / 176 & 6 & 2/5 & 6 \\
+T1-B & R3 + R2 & 168 / 176 & 8 & 1/5 & 7 \\
+T1-A & shared quota (R0) & 184 / 186 & 2 & 3/5 & 2 \\
+T1-A & reservation (R3) & 170 / 176 & 6 & 2/5 & 6 \\
+\bottomrule
+\end{tabular}
+\\[2pt]\footnotesize R3: 20 of the 82 calls reserved per gateway, 2 shared. In the no-attack controls, R3 refused 34 of 280 requests (10 of 186 from the three peers, 24 of 94 from \textit{gw2}). The replay reproduced all 7,533 logged proxy decisions.
+\end{table}

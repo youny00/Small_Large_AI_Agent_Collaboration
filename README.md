@@ -21,12 +21,10 @@ Each threat is run at two attacker levels: A, untrusted text injected into gw2's
 |---|---|
 | Manuscript (LaTeX, IEEEtran) and its figures | [paper/main.tex](paper/main.tex), [paper/figures/](paper/figures/), [results/figures/](results/figures/) |
 | Results and claims → evidence | [docs/PAPER_EVIDENCE.md](docs/PAPER_EVIDENCE.md) |
-| Plain-language explanations | [docs/PROJECT_EXPLAINED.md](docs/PROJECT_EXPLAINED.md), [docs/RESULTS_EXPLAINED.md](docs/RESULTS_EXPLAINED.md), [docs/EQUATIONS_AND_REVISION_EXPLAINED.md](docs/EQUATIONS_AND_REVISION_EXPLAINED.md) |
 | Limitations | [docs/LIMITATIONS.md](docs/LIMITATIONS.md) |
 | Full reproduction guide | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) |
 | Preregistration (frozen before any test run) | [docs/PREREGISTRATION.md](docs/PREREGISTRATION.md), [docs/PREREGISTRATION_FREEZE.md](docs/PREREGISTRATION_FREEZE.md) |
 | Every design decision, with dates | [docs/DECISIONS.md](docs/DECISIONS.md) |
-| Status and completion checklist | [docs/IMPLEMENTATION_STATUS.md](docs/IMPLEMENTATION_STATUS.md), [docs/COMPLETION_CHECKLIST.md](docs/COMPLETION_CHECKLIST.md) |
 | Data audit, classifier card | [docs/DATA_AUDIT.md](docs/DATA_AUDIT.md), [docs/CLASSIFIER_CARD.md](docs/CLASSIFIER_CARD.md) |
 | Paper tables, aggregated results | [paper/tables/](paper/tables/), [results/summaries/](results/summaries/) |
 | Run index (every test run → manifest, commit, config digest) | [results/summaries/test/run_index.csv](results/summaries/test/run_index.csv) |
