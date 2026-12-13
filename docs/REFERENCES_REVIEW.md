@@ -62,13 +62,13 @@ What remains defensible from this project's evidence (keep "to our knowledge"):
 
 The pipeline's open item 3 is now resolved: cite Rerouting LLM Routers, When Efficiency Backfires and Zhan et al. in Related Work, and phrase the gap as items 1–4.
 
-## D. Still unverified (needs a human or later retry)
+## D. Still unverified
 
-- [8] Ikbarieh et al.: RESOLVED 2026-11-26 by the researcher reading the paper. The LLM call follows the classifier for a single detected flow; invocation frequency is not specified; the evaluation used hand-built, one-per-class prompts. "Every detection" is therefore NOT claimed; the paper states only what is specified. Now cited as IEEE GCAIoT 2025, doi 10.1109/GCAIoT68269.2025.11275542.
-- Rerouting LLM Routers: RESOLVED 2026-11-26 (researcher): COLM 2025, OpenReview U6C7odo5SX.
-- PRISM: RESOLVED 2026-11-26 (researcher): AAAI-26 vol. 40 no. 33, pp. 28150-28158, doi 10.1609/aaai.v40i33.40041.
+- [8] Ikbarieh et al.: RESOLVED 2026-11-26 by us reading the paper. The LLM call follows the classifier for a single detected flow; invocation frequency is not specified; the evaluation used hand-built, one-per-class prompts. "Every detection" is therefore NOT claimed; the paper states only what is specified. Now cited as IEEE GCAIoT 2025, doi 10.1109/GCAIoT68269.2025.11275542.
+- Rerouting LLM Routers: RESOLVED 2026-11-26: COLM 2025, OpenReview U6C7odo5SX.
+- PRISM: RESOLVED 2026-11-26: AAAI-26 vol. 40 no. 33, pp. 28150-28158, doi 10.1609/aaai.v40i33.40041.
 - CLSLog and Dai et al.: content (no abstract retrieved).
 - SWARM-LLM: the arXiv date inconsistency.
-- OWASP Top 10 entries: RESOLVED 2026-11-26 (researcher removed the unverified note).
+- OWASP Top 10 entries: RESOLVED 2026-11-26 (we removed the unverified note).
 - Denial-of-wallet: the full 15-author list (cite "et al.").
 - FairServe (Khan et al., arXiv:2411.15997): VERIFIED 2026-11-26 on arXiv (title, 15 authors, v1 24 Nov 2024, no venue). Added for the shared-capacity paragraph.

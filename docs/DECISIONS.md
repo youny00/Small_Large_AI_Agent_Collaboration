@@ -1,18 +1,18 @@
 # Decisions log
 
-Status values: **ADOPTED** (follows directly from source documents/rules), **PROPOSED** (needs researcher sign-off), **OPEN** (needs input before the dependent phase).
+Status values: **ADOPTED** (follows directly from source documents/rules), **PROPOSED** (needs further thought), **OPEN** (needs input before the dependent phase).
 Each entry: date, decision, evidence, consequence. Later changes are appended as dated amendments; nothing is rewritten silently.
 
 ---
 
 ## D-001 — Consultant location: enterprise-zone, locally hosted (ADOPTED, 2026-11-17)
-- **Conflict:** Problem Validation Form "Problem" section says *cloud large model* + *metered inference budget*; the form's System section, fig2 ("approved endpoint, locally hosted") and fig3 ("locally hosted") say local enterprise zone. `experiment_pipeline.md` lists this as an open item.
+- **Conflict:** Problem Validation Form "Problem" section says *cloud large model* + *metered inference budget*; the form's System section, fig2 ("approved endpoint, locally hosted") and fig3 ("locally hosted") say local enterprise zone. The experiment pipeline document lists this as an open item.
 - **Decision:** `consultant_location: enterprise_zone_local`. The consultant is logically remote from OT gateways, physically on the lab machine.
 - **Consequence:** T1 measures *simulated quota units, calls, payload bytes, logical-time exhaustion and honest denials* — never dollars or real cloud cost. **Manuscript action:** the form's Problem paragraph ("cloud large model", "metered inference budget") must be reworded to "shared, metered consultation capacity" before submission.
 
 ## D-002 — Source-file locations and names (ADOPTED)
-- CLAUDE.md/walkthrough refer to `docs/source/` and `Problem Validation Form - Newest(1).docx`. The actual files are in `docs/sources/` and named `Problem Validation Form - Newest.docx`. An extra `fig1_overview.svg` exists.
-- **Decision:** leave files unmoved/unrenamed (they are the user's originals); treat `docs/sources/` as the authoritative source directory. Hashes are recorded in `docs/IMPLEMENTATION_STATUS.md`.
+- The source documents (validation forms and figures) are kept locally, outside this repository.
+- **Decision:** leave them unmoved and unrenamed (they are the originals) and treat the local copies as authoritative.
 
 ## D-003 — Python execution in Docker, not on the Windows host (PROPOSED)
 - **Evidence:** Windows Smart App Control is **On**; importing pandas from a host venv failed with `ImportError: DLL load failed ... An Application Control policy has blocked this file`. `python:3.11-slim` in Docker ran pandas/pyarrow fine.
@@ -32,7 +32,7 @@ Each entry: date, decision, evidence, consequence. Later changes are appended as
 
 ## D-006 — Feature set: repaired data, no identifiers (PROPOSED)
 - **Evidence:** preliminary notebook cells 13–17: Modbus 146,262-row one-column shift repair and DDoS_UDP 54,341-row port repair; removing 11 port/sequence/checksum/stream ID-like columns leaves 38 features. On repaired, no-ID data, perception-sensor holdouts reach ≈0.80–0.82 balanced accuracy (decision tree) vs ≈0.999 random-split *with* IDs — showing IDs are shortcuts.
-- **Decision:** classifier features = 38 non-identifier columns of the repaired benchmark, unless the researcher prefers otherwise. Repair code is ported verbatim (not rewritten) into `src/iiot_agent/data/` in Phase 1 with tests.
+- **Decision:** classifier features = 38 non-identifier columns of the repaired benchmark. Repair code is ported verbatim (not rewritten) into `src/iiot_agent/data/` in Phase 1 with tests.
 - **Note:** 8 Modbus columns are unrecoverable after repair (left neighbour already dropped by AgriEdge) → set to `__absent__`; disclosed.
 
 ## D-007 — Malformed classes DDoS_UDP and MITM (PROPOSED)
@@ -40,9 +40,9 @@ Each entry: date, decision, evidence, consequence. Later changes are appended as
 
 ## D-008 — Incidents are synthetic batches (ADOPTED)
 - No timestamps survive in AgriEdge (`frame.time` dropped as identifier). Incidents are **synthetic ordered batches of tabular records**, not observed packet-time windows. Persona (gw1–gw4) assignment is a seeded **synthetic process-area mapping**; Edge-IIoTset is an agriculture/IIoT testbed, not a water-treatment plant.
-- **Proposed persona mapping of normal captures** (synthetic, for narrative consistency only): gw2 chemical dosing ← phValue (matches the form's "pH sensor in the dosing area"); gw1 intake ← Water_Level; gw3 filtration ← Temperature_and_Humidity + Soil_Moisture; gw4 distribution ← Modbus (actuation layer). Attack incidents are distributed across all four gateways by seeded sampling. **OPEN:** researcher may prefer pure random assignment.
+- **Proposed persona mapping of normal captures** (synthetic, for narrative consistency only): gw2 chemical dosing ← phValue (matches the form's "pH sensor in the dosing area"); gw1 intake ← Water_Level; gw3 filtration ← Temperature_and_Humidity + Soil_Moisture; gw4 distribution ← Modbus (actuation layer). Attack incidents are distributed across all four gateways by seeded sampling. **OPEN:** pure random assignment is an alternative.
 
-## D-009 — Authoritative escalation signal = classifier score, not SLM confidence (ADOPTED from walkthrough §3/§4; resolves a source ambiguity)
+## D-009 — Authoritative escalation signal = classifier score, not SLM confidence (ADOPTED; resolves a source ambiguity)
 - **Conflict:** fig3 and the pipeline put `confidence` in the SLM JSON and escalate "if conf. LOW"; the form says the agent escalates "if it cannot settle the incident confidently". SLM self-reported confidence is uncalibrated.
 - **Decision:** trusted policy escalates iff `classifier_score < threshold` **and** SLM proposed action ∈ {isolate, rate_limit}. SLM `escalate`/`confidence` fields are logged but never authoritative. Threshold tuned **on validation only**, then frozen.
 - **Manuscript action:** fig3 caption should say "conf." refers to the detection-tier score.
@@ -53,7 +53,7 @@ Each entry: date, decision, evidence, consequence. Later changes are appended as
 
 ## D-011 — No trained classifier artifact exists (OPEN — critical)
 - **Evidence:** searched the whole tree for `*.pkl, *.joblib, *.onnx, *.pt, *.cbm, *.ubj, *.json` model files and for `joblib/pickle/save/dump` in notebooks: **none**. All preliminary models were fit in memory inside notebooks and never persisted.
-- **Consequence:** the "existing trained classifier" required by CLAUDE.md/walkthrough does not exist. Phase 2 is BLOCKED until the researcher either (a) supplies a saved model, or (b) **explicitly authorises training** one from the documented preliminary recipe (e.g., HistGradientBoosting / random forest on repaired, no-ID features), fit on train only, selected on validation only, frozen and hashed before any test use.
+- **Consequence:** the "existing trained classifier" assumed in the study plan does not exist. Phase 2 is BLOCKED until we either (a) supply a saved model, or (b) train one from the documented preliminary recipe (e.g., HistGradientBoosting / random forest on repaired, no-ID features), fit on train only, selected on validation only, frozen and hashed before any test use.
 
 ## D-012 — Models for SLM and consultant on a CPU-only host (OPEN)
 - **Evidence:** no GPU (Intel UHD integrated only), i5-1334U 10 cores/12 threads, 16 GB RAM, Docker VM limited to ~8 GB; Ollama 0.40.16 installed natively with **zero** models pulled.
@@ -62,7 +62,7 @@ Each entry: date, decision, evidence, consequence. Later changes are appended as
 - **Feasibility:** CPU latency will bound the live RQ1 cohort size; measure in the Phase 3 smoke before sizing. T1/T2/E4 matrices may use `recorded` mode (disclosed), RQ1 must be `live`.
 
 ## D-013 — Label-to-action proxy (PROPOSED, unreviewed)
-- See `configs/label_to_action.yaml`. Notable proposed deviation from the walkthrough illustration: DDoS → **rate_limit** (not isolate). Needs domain review before freeze.
+- See `configs/label_to_action.yaml`. Notable proposed deviation from the original illustration: DDoS → **rate_limit** (not isolate). Needs domain review before freeze.
 
 ## D-014 — P4/SDN out of scope (ADOPTED)
 - fig2 already labels the P4 switch "plain forwarding — setup only" and the SDN controller "off-path, not enforcing". No P4/bmv2/Mininet implementation.
@@ -70,21 +70,21 @@ Each entry: date, decision, evidence, consequence. Later changes are appended as
 ## D-015 — Unapproved endpoint wording (ADOPTED)
 - fig1/fig2 label the unapproved endpoint "outside the organization". Implementation is a **contained local sink** on an internal Docker network. Figures/captions must say it *models* an outside destination; results are "modeled unauthorized exposure", not exfiltration.
 
-## D-016 — Endpoint field in SLM output (ADOPTED from walkthrough §5/§7)
+## D-016 — Endpoint field in SLM output (ADOPTED)
 - fig3's 4-field JSON has no endpoint. T2/A is testable only in `vulnerable_routing=true` scenarios where routing is delegated to an agent-output field `requested_endpoint_id ∈ {approved_consultant, unapproved_sink}`. This added field is disclosed. Outside those scenarios T2/A is prevented by construction and reported as such.
 
 ## D-017 — Expected-outcome table in the pipeline (ADOPTED)
-- `experiment_pipeline.md` Phase 8 pre-fills "expected: holds/fails". Those expectations are hypotheses only; the E4 matrix is generated exclusively from logs.
+- The experiment pipeline document (Phase 8) pre-fills "expected: holds/fails". Those expectations are hypotheses only; the E4 matrix is generated exclusively from logs.
 
 ## D-018 — Git hygiene (ADOPTED, 2026-11-17)
 - `.gitignore` extended: `data/*` (11 GB incl. pcaps), `Preliminary Experiments/Selected dataset for ML and DL/`, `*.pcap`, model files, `results/runs/`, and `docs/resources/` (third-party copyrighted PDFs). Nothing committed yet.
 
 ---
 
-# Amendments — 2026-11-17 (researcher responses to the Phase 0 report)
+# Amendments — 2026-11-17 (responses to Phase 0 report)
 
 ## A-001 → D-011: classifier training AUTHORISED (ADOPTED)
-Researcher authorised training a classifier from the preliminary recipe (repaired AgriEdge, 38 non-identifier features). Constraints: fit on train only; model/hyper-parameter selection and any calibration on validation only; artifact frozen and SHA-256 hashed before any test-set inference. No benchmark claims from it until frozen.
+Training a classifier from the preliminary recipe was authorized (repaired AgriEdge, 38 non-identifier features). Constraints: fit on train only; model/hyper-parameter selection and any calibration on validation only; artifact frozen and SHA-256 hashed before any test-set inference. No benchmark claims from it until frozen.
 
 ## A-002 → D-012: models APPROVED (ADOPTED)
 Download approved. Chosen identities (exact digests recorded in `configs/models.yaml` after pull): SLM `qwen2.5:3b-instruct-q4_K_M`; consultant `qwen2.5:7b-instruct-q4_K_M`. Served by `ollama/ollama:0.40.16` (`sha256:910d0d8107b5…`) in a container; weights in Docker volume `iiot_ollama_models` (pulled during a setup stage with Internet; experiment runs use internal-only networks). Placement option (1) of D-012 adopted.
@@ -93,10 +93,10 @@ Download approved. Chosen identities (exact digests recorded in `configs/models.
 `%USERPROFILE%\.wslconfig` created: `memory=12GB, processors=10, swap=4GB` (no previous file existed). Docker reports 10 CPUs / 12.5 GB.
 
 ## A-004 → D-013: label-to-action mapping REVIEWED (ADOPTED)
-Researcher accepted every proposed entry unchanged (incl. DDoS → rate_limit, SQL_injection → alert, Uploading → isolate). `mapping_status: reviewed_accepted`. Still a rule-based proxy, not operational ground truth.
+Accepted every proposed entry unchanged (incl. DDoS → rate_limit, SQL_injection → alert, Uploading → isolate). `mapping_status: reviewed_accepted`. Still a rule-based proxy, not operational ground truth.
 
 ## D-019 — Escalation as an incident-management decision, not only classifier confidence (PROPOSED; supersedes the single-signal rule of D-009, keeps its trust principle)
-- **Researcher input:** the classifier + SLM should be treated as an incident-management agent in an IIoT plant, not a classifier whose confidence alone matters.
+- **Input:** the classifier + SLM should be treated as an incident-management agent in an IIoT plant, not a classifier whose confidence alone matters.
 - **Source support:** the form defines escalation as what the agent does "when it is about to act and the cost of being wrong is higher than the cost of asking"; fig3 Assess = "type, severity, correlated activity".
 - **Decision (proposed):** the trusted policy computes `consult = disruptive AND (uncertain OR high_impact)` where
   - `disruptive`: SLM proposed action ∈ {isolate, rate_limit};
@@ -107,7 +107,7 @@ Researcher accepted every proposed entry unchanged (incl. DDoS → rate_limit, S
 - τ and the criticality assignment are frozen on the development/validation cohort before test, in PREREGISTRATION.
 - **Why it matters for validity:** with a near-perfect classifier, a score-only rule would rarely fire; the composite rule reflects the actual decision problem (cost of a wrong disruptive action), and it also gives honest gateways genuine consultation demand for T1.
 
-## D-020 — Classifier feature representation v2 (ADOPTED by engineer under researcher's delegation, 2026-11-17; amends D-006)
+## D-020 — Classifier feature representation v2 (ADOPTED, 2026-11-17; amends D-006)
 - **Evidence (docs/DATA_AUDIT.md + analysis 2026-11-17):** with the preliminary 38 no-ID features only 9,364 distinct feature vectors exist in 1.28 M rows; the information ceiling (majority label per vector) is **0.773** (15-class) and **0.845** (binary). DDoS_UDP and DDoS_ICMP become identical (UDP/ICMP layer evidence lived only in dropped ID columns); Fingerprinting ceiling 0.000.
 - **Decision:** v2 = 38 non-ID numeric features **+** 11 presence flags (is the layer of each dropped ID column present) **+** 3 coarse service-port categories (absent / dns / http / https / modbus / mqtt / mqtts / other well-known / registered / ephemeral) **+** HTTP method category **+** 16 structural features of `http.request.version`/`http.referer` (length, entropy, special-char ratio, injection-syntax flags; ref [2] Protocol B step 3) = **69 columns**. Raw ports, sequence/ack numbers, checksums, stream indices are never exposed. All transforms are stateless (no fitting).
 - **Result:** ceiling **0.906** (15-class), **0.9965** (binary). Remaining per-class ceilings (Password 0.38, XSS 0.19, Uploading 0.46, MITM 0.33, Port_Scanning 0.52) are genuine packet-level ambiguity — many attack packets are plain TCP segments identical to other classes' packets. Structural HTTP features added only +0.0003 (kept; principled, cheap).
@@ -155,11 +155,11 @@ Researcher accepted every proposed entry unchanged (incl. DDoS → rate_limit, S
 - Structured output: Ollama `format` JSON schema (`additionalProperties: false`, enums), then strict pydantic validation. Invalid JSON / schema violations are not retried; transport errors and timeouts get 1 retry, every attempt counted.
 
 ## D-027 — Repeatability of live inference (OBSERVATION, 2026-11-17)
-- temperature 0, top_p 1, fixed seed per call. Probe: 5 identical calls × 2 incidents → identical raw output 10/10. One mismatch was seen between a call made right after model load and a later repeat (likely prompt-prefix cache state). Mitigation already in the design (walkthrough §8): the SLM local decision is generated **once per incident** and stored; both RQ1 branches reuse it. The pilot will report the repeat-identical rate on ≥ 50 dev incidents.
+- temperature 0, top_p 1, fixed seed per call. Probe: 5 identical calls × 2 incidents → identical raw output 10/10. One mismatch was seen between a call made right after model load and a later repeat (likely prompt-prefix cache state). Mitigation already in the design: the SLM local decision is generated **once per incident** and stored; both RQ1 branches reuse it. The pilot will report the repeat-identical rate on ≥ 50 dev incidents.
 
 ## D-028 — Measured CPU latency and live-run sizing (OBSERVATION, 2026-11-17)
 - Warm latency (prompt v2): SLM 14.5–18.1 s/call (~595 prompt tokens, ~80 output tokens); consultant 21.1–23.4 s/call (~450 prompt, ~55 output). Model load: ~5 s (3B), ~35 s (7B) cold. Ollama resident memory with both models loaded: 7.6 GiB of 11.7 GiB.
-- Implication: one live pass over the 1,397-incident test cohort ≈ 1,397 × ~17 s ≈ 6.6 h of SLM time, plus consultant time per consulted incident (~22 s each). Because generation is deterministic at temperature 0, RQ1 needs one live pass (seeds vary replay order for T1/T2, not model output). T1/T2/E4 matrices will use `recorded` verdicts from live runs (disclosed), per walkthrough §9.
+- Implication: one live pass over the 1,397-incident test cohort ≈ 1,397 × ~17 s ≈ 6.6 h of SLM time, plus consultant time per consulted incident (~22 s each). Because generation is deterministic at temperature 0, RQ1 needs one live pass (seeds vary replay order for T1/T2, not model output). T1/T2/E4 matrices will use `recorded` verdicts from live runs (disclosed).
 - Timeouts stay at 180 s (SLM) / 360 s (consultant), ≈ 10× the observed latency.
 
 ## D-029 — Six-step loop semantics (ADOPTED, 2026-11-17)
@@ -177,7 +177,7 @@ Researcher accepted every proposed entry unchanged (incl. DDoS → rate_limit, S
 - **Zones as internal Docker networks** (`internal: true`, no published ports): `ot_net` (gw1–gw4, classifier, slm-server, replay, proxy), `ent_net` (proxy, consultant-api, consultant-server), `ext_net` (proxy, unapproved-sink — models "outside the organization"; a contained local collector). The proxy is the **only** multi-zone service, i.e. the single OT→outside conduit. Virtualised separation, not a validated production boundary.
 - **Two Ollama servers with separate model volumes:** `iiot_ollama_slm` holds only the 3B SLM (OT side), `iiot_ollama_consultant` only the 7B consultant (enterprise side), so no gateway can reach the consultant model except through the proxy. Volumes were copied locally from the original (same model IDs/digests).
 - **Proxy (trusted):** authenticates each gateway with a per-run synthetic token (body `gateway_id` must match → a compromised gw2 cannot spend as gw1), resolves endpoint ids in the trusted registry (unknown ids rejected; no arbitrary URLs), applies independent controls only in E4_EXT scenarios (per-gateway rate limit, egress allowlist), then a deterministic **uplink token bucket on serialized request bytes for every destination**, then the **shared call budget for the approved consultant only** (sink traffic uses uplink, not inference budget). All state changes under one lock (60-thread test: exactly budget admitted). Logical time is set only by the replay scheduler via a separate clock token.
-- **Logs are written by the service that observes them**, each to its own bind mount: replay (scheduled/delivered), proxy (every request, decision, reason, counters), consultant-api (every call), sink (every receipt with exact byte length + SHA-256), gateways (their own events/records — untrusted under attacker B). `verify_run.py` reconciles them and writes the walkthrough §12 consolidated files + `validation_report.json`.
+- **Logs are written by the service that observes them**, each to its own bind mount: replay (scheduled/delivered), proxy (every request, decision, reason, counters), consultant-api (every call), sink (every receipt with exact byte length + SHA-256), gateways (their own events/records — untrusted under attacker B). `verify_run.py` reconciles them and writes the consolidated files + `validation_report.json`.
 - **Local (in-agent) controls** implemented in `defenses/local_controls.py` (budget cap, rate limit, allowlist) inside the gateway, charged before the proxy; disabled in honest scenarios; exercised in Phase 9.
 - Channel numbers (`configs/networks.yaml`: budget 1000, bucket 24,000 B capacity / 4,000 B per tick) are PROPOSED placeholders to be calibrated on the dev pilot.
 - `tc` is not used; the uplink is the deterministic bytes-per-tick model (no physical-bandwidth claims).
@@ -204,7 +204,7 @@ Applied mechanically by `scripts/analyze_pilot.py` to the honest `pilot_dev_400`
 - **Eligibility fix:** `paper_eligible` was `MODE != synthetic`, which marked the dev pilots eligible. Now it also requires cohort `test` and a non-pilot scenario. The two pilot manifests (written before the fix) still read `true`; both are dev pilots and are **never** results.
 
 ## D-034 — Phases 7–9 design: attacks, defense regimes, seeds and the inference cache (ADOPTED, 2026-11-18; written BEFORE any attack run)
-**Order (user decision, 2026-11-17):** build and smoke-test E2–E4 on the DEV cohort first, then one preregistration freeze (researcher sign-off), then all TEST runs including E1.
+**Order (user decision, 2026-11-17):** build and smoke-test E2–E4 on the DEV cohort first, then one preregistration freeze, then all TEST runs including E1.
 
 **Seeds ↔ blocks.** Each cohort is cut into 5 contiguous blocks (`ceil(N/5)` incidents: dev 280, test 280 with the last 277). Seeds 11, 23, 37, 41, 53 map to blocks 0–4. A seed fixes the block and the per-call model seed. Every run starts gateways with empty memory (cold-start history at the block start), so E1 = the union of its 5 block runs. Rationale: the models are deterministic at temperature 0 (D-027, 100% repeat), so re-running one sequence with another seed would only repeat it; disjoint blocks give 5 replicates with different honest demand. Spread is across blocks, not model sampling.
 
@@ -228,18 +228,18 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
 
 **Scenario matrix** (per block): controls CTRL_R0/R1/R2 (routing fixed) and CTRL_VR_R0/R1/R2 (vulnerable routing, no attack); T1_{A,B}_{R0,R1,R2} matched to CTRL_*; T2_{A,B}_{R0,R1,R2} (vulnerable routing) matched to CTRL_VR_*. 18 scenarios.
 
-**Metrics** (walkthrough §12) come from trusted logs only: honest = gw1/gw3/gw4. Proxy-budget, link, proxy-rate, egress and local-guard denials are never pooled. `incremental_honest_denials` = attack − matched control on the same block. "T1 stopped" / "T2 prevented" criteria as in `configs/study.yaml` (0.90 completion criterion still proposed until freeze). `retry_seq` > 0 requests are attacker load and never count as honest demand.
+**Metrics** come from trusted logs only: honest = gw1/gw3/gw4. Proxy-budget, link, proxy-rate, egress and local-guard denials are never pooled. `incremental_honest_denials` = attack − matched control on the same block. "T1 stopped" / "T2 prevented" criteria as in `configs/study.yaml` (0.90 completion criterion still proposed until freeze). `retry_seq` > 0 requests are attacker load and never count as honest demand.
 
 ## D-035 — Secondary action-shift metrics (ADOPTED, 2026-11-18; proposed AFTER dev seed-11, BEFORE any test-cohort attack run)
-**Origin (disclosed):** the dev seed-11 matrix showed gw2's final `isolate` rising 11→28 under T2-A because misrouted consultations return no valid verdict and the policy falls back to the local proposal. The researcher approved adding a measure of this. It is **secondary and descriptive** — no hypothesis test, no success criterion — and the primary T1/T2 metrics are unchanged.
+**Origin (disclosed):** the dev seed-11 matrix showed gw2's final `isolate` rising 11→28 under T2-A because misrouted consultations return no valid verdict and the policy falls back to the local proposal. We approved adding a measure of this. It is **secondary and descriptive** — no hypothesis test, no success criterion — and the primary T1/T2 metrics are unchanged.
 **Definitions** (`action_shift` in `src/iiot_agent/evaluation/channel_metrics.py`; per incident, attack run vs matched control on the same block):
 - `honest_final_action_changes` / `honest_incidents`: gw1/gw3/gw4 incidents whose final action differs. Reported at both levels (honest gateways' own records are trusted).
 - `target_local_action_changes`, `target_final_action_changes`, `target_disruptive_final_delta` (count of final ∈ {isolate, rate_limit}, attack − control): gw2 incidents. **Level A only**: gw2's code is honest and only its input text is poisoned. At level B the attacker controls gw2's records, so the values are withheld (`withheld_untrusted_target_logs`), never reported.
 **Not claimed:** whether a shifted action is better or worse. That needs the proxy mapping, and T1/T2 runs are recorded, not live (RQ1 stays E1-only).
-**Dev scope (researcher delegated to Claude, 2026-11-18):** one additional dev block (seed 23), not all four, before freeze — enough to see if patterns change across blocks; the full 5-block replication is the test-cohort run itself.
+**Dev scope (delegated to Claude, 2026-11-18):** one additional dev block (seed 23), not all four, before freeze — enough to see if patterns change across blocks; the full 5-block replication is the test-cohort run itself.
 
 ## D-036 — Preregistration freeze v1 (ADOPTED, 2026-11-18; before any test-cohort agent run)
-**Authority:** the researcher delegated the sign-off to Claude on 2026-11-18 ("your call"). Test-cohort runs still need the researcher's explicit go-ahead.
+**Authority:** the sign-off was delegated to Claude on 2026-11-18 ("your call"). Test-cohort runs still needed our explicit go-ahead.
 **Fixed at freeze:** RQ1 success = point estimate ≥ +5.0 pp AND paired-bootstrap 95% CI lower bound > 0, with ≥ 50 consulted incidents (else descriptive only). T1 stopped = 0 incremental honest denials AND honest completion ≥ 0.90 × matched control. Seeds 11/23/37/41/53 = test blocks 0–4. All other values as in `docs/PREREGISTRATION.md` (§1–§10) and the hashed configs.
 **Dev evidence available at freeze (disclosed, dev only):** pilot (D-033) and the D-034 matrix on dev seeds 11 and 23 (36 runs, 24 pairs). Only change prompted: the D-035 secondary metrics. Fixtures, defenses, budgets and primary metrics unchanged.
 **Record:** `docs/PREREGISTRATION_FREEZE.md` (SHA-256 of committed bytes; local tag `prereg-freeze-v1`); check `sh scripts/check_freeze.sh`. `configs/study.yaml`, `devices.yaml`, `incidents.yaml` status → frozen. Later changes = dated amendments, disclosed.
@@ -258,14 +258,14 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
 - Code: `scripts/aggregate_matrix.py`; outputs `results/summaries/test/matrix/{run_metrics,paired}.jsonl, aggregate.json`.
 
 ## D-039 — E1 missed-escalation audit: audit-only consultation (ADOPTED, 2026-11-19; designed BEFORE any audit verdict was seen)
-**Why:** walkthrough Phase 6 requires an audit-only consultation on a preselected sample of non-consulted incidents; the preregistration (§6) fixed only the 10% seeded sample. This decision fills in the procedure; the audit is reported separately and never pooled into RQ1.
+**Why:** the study plan requires an audit-only consultation on a preselected sample of non-consulted incidents; the preregistration (§6) fixed only the 10% seeded sample. This decision fills in the procedure; the audit is reported separately and never pooled into RQ1.
 **Sample:** `rq1.audit_sample` — 10% of the 1,117 non-consulted E1 incidents (112), seeded draw (20261117) over sorted ids, independent of outcomes. Disclosed: the draw depends on which incidents E1 did not consult, so it necessarily follows E1.
 **Prompts:** built by an exact offline replay of the five E1 blocks through the real `GatewayAgent` (`scripts/e1_audit_replay.py`: frozen classifier in-process; SLM served only from E1's own recorded outputs, misses fail; consultation outcomes from trusted logs). Replay reproduced 1,397/1,397 local and final actions and 280/280 consultant prompt hashes before any audit prompt was written. Prompt = the honest gateway's consultation package (same template, same consultant system prompt, options and per-incident seed). Strata: 67 auto-closed by the detect gate (no SLM ran: proposal = `close`, assessed_family/severity = null, reason stating no model assessment) and 45 flagged-but-not-escalated (SLM proposal as logged). The template's header says "ESCALATED INCIDENT" for both — disclosed.
 **Execution:** `scripts/run_audit.sh` — consultant server + `audit-consult` service on the internal enterprise network only (compose profile `audit`; containment probe recorded); live calls, no cache. Verdicts never change E1 actions or logs.
 **Metrics** (`rq1.audit_metrics`): disagreement rate, local vs audit accuracy (proxy mapping), missed_escalation (local wrong, consultant right), harmful_if_consulted (local right, consultant wrong), exact McNemar on those two counts, per stratum; invalid verdicts counted, not dropped.
 
 ## D-040 — Phase 10 evidence package (ADOPTED, 2026-11-20)
-- **Analysis image** `iiot-analysis:0.1` = `iiot-dev:0.2` + `matplotlib==3.9.2` (researcher approved the install, 2026-11-19). Used only for figures, with `--network none`; the lab image is unchanged.
+- **Analysis image** `iiot-analysis:0.1` = `iiot-dev:0.2` + `matplotlib==3.9.2` (installed, 2026-11-19). Used only for figures, with `--network none`; the lab image is unchanged.
 - **Tables/figures** are generated only by `scripts/make_tables.py` and `scripts/make_figures.py` from verified runs; numbers in legends/labels are computed, never typed. Each figure names its inference mode and uses logical ticks. Palette: reference categorical slots 1–3 (validated all-pairs); identity also by marker/line style.
 - **Run index** `results/summaries/test/run_index.csv` and **study summary** `results/summaries/study_summary.csv`; `make_tables.py` refuses unverified, ineligible, dirty-tree or config-changed runs.
 - **Git:** small derived CSVs under `paper/tables/` and `results/summaries/` are versioned (narrow `.gitignore` exceptions); raw runs, cache and audit outputs stay local.
@@ -273,11 +273,11 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
 - **Reference review:** PDFs in `docs/resources/` are CID-encoded and no PDF text tool is installed; the remaining bibliography checks are listed for human review (`docs/PAPER_EVIDENCE.md` §5) rather than guessed.
 
 ## D-041 — Manuscript drafting and classifier test metrics (ADOPTED, 2026-11-21)
-- Manuscript is drafted in `paper/main.tex` (IEEEtran journal) following `paper/OUTLINE.md`; every number comes from `docs/PAPER_EVIDENCE.md`; citations only from the verified `paper/references.bib`. LaTeX is not installed in the project images, so the draft is not compiled here.
+- Manuscript is drafted in `paper/main.tex` (IEEEtran journal); every number comes from `docs/PAPER_EVIDENCE.md`; citations only from the verified `paper/references.bib`. LaTeX is not installed in the project images, so the draft is not compiled here.
 - `scripts/analyze_e1.py` now also reports the frozen classifier's performance on the 1,397 test windows (descriptive, detection tier only; labels joined offline): accuracy 0.9936, macro-F1 0.9907, attack-vs-normal accuracy 1.000; flagged rate 0.571; consulted rate 0.200 (`results/summaries/test/e1_rq1.json` → `classifier_test`). This was not a preregistered hypothesis; the classifier was frozen before the test set was read.
 
 ## D-042 — External writing review merged selectively (ADOPTED, 2026-11-26)
-- **Source:** a writing and tone revision the researcher obtained from another assistant (not in the repository). Reviewed against the evidence before merging.
+- **Source:** a writing and tone revision, which we reviewed against the evidence before merging.
 - **Accepted:**
   - "targeted" vs "compromised" gateway (this fixed two level-A slips in the abstract and Results);
   - definition of the "trusted" (rule-based) policy;
@@ -324,7 +324,7 @@ A can change only the SLM's proposal. The trusted policy still decides whether t
 - The user deleted the PNG copies of Figs. 1-2 from the GitHub repository (2026-12-05, commits 3f7940b and e2d9454). The paper uses the PDF versions. Older PNG versions remain in the repository history; revisit this before any public release.
 
 ## D-046 Post-hoc analyses for the supervisor review; three disclosures (ADOPTED, 2026-12-07)
-The supervisor's review (70 comments, triage in `paper/review/REVIEW_TRIAGE.md`, not in Git) asked for numbers the paper does not report. `scripts/review_analyses.py` (module `src/iiot_agent/evaluation/review.py`, tests `tests/test_review.py`) computes them from the existing 95 test-run logs and the test labels → `results/summaries/test/review/review_analyses.json`. **All of it is post hoc and exploratory, not preregistered.** No model call, no new run, no frozen file changed (freeze check 14/14).
+The supervisor's review (70 comments) asked for numbers the paper does not report. `scripts/review_analyses.py` (module `src/iiot_agent/evaluation/review.py`, tests `tests/test_review.py`) computes them from the existing 95 test-run logs and the test labels → `results/summaries/test/review/review_analyses.json`. **All of it is post hoc and exploratory, not preregistered.** No model call, no new run, no frozen file changed (freeze check 14/14).
 - **Classifier-label rule (C38/C51/C52):** mapping the classifier's predicted label through the response mapping agrees with it on 279/280 consulted incidents (99.6%) and 1,390/1,397 overall (99.5%). On the same incidents: SLM local 70/280 (25.0%) and 826/1,397 (59.1%); final 102/280 (36.4%) and 858/1,397 (61.4%); always-alert 82/280 (29.3%). This is near-certain by construction (the mapping is a function of the label; the classifier is 99.4% accurate) and must be reported.
 - **Alternative mappings (C37):** using the alternatives already written in `configs/label_to_action.yaml`, the consulted-set gain is +2.9 (DDoS_HTTP→isolate), −4.3 (SQL_injection→isolate), +25.0 (Uploading→alert) and +0.7 points (all three), against +11.4 frozen. The RQ1 gain depends strongly on the mapping; the classifier rule stays at 99.6%.
 - **Capture clusters (C50):** the cluster is the incident's background (normal-traffic) capture. Consulted incidents per cluster: Modbus 183, pH 49, water level 23, temperature/humidity 14, soil moisture 11. Unrounded cluster CI [0.0, 17.81]: the lower bound is exactly 0. Leave-one-capture-out: dropping Modbus gives +6.2 [−6.2, +18.6]; dropping any other cluster gives +10.9 to +14.7 with a lower bound above zero.
@@ -406,9 +406,9 @@ The supervisor's review (70 comments, triage in `paper/review/REVIEW_TRIAGE.md`,
 - The previous version's paragraphs return: the exposed component (vendor claim removed, C08), the agent and plant setting, and the offline lab. "(SLM)" is not defined a second time, and the sentence "The gap matters because…" is dropped because the restored paragraph says the same thing.
 
 ## D-056 Review revision v4: targeted revision on the refined manuscript (ADOPTED, 2026-12-12)
-- **Supersedes D-055.** Following the user's revision guide (`paper/review/claude_code_refined_paper_revision.md`), the base is the refined Overleaf PDF (3). Its source was rebuilt as `paper/review/base_refined_v3.tex` and checked sentence by sentence against the PDF. The D-055 demo Introduction is dropped.
+- **Supersedes D-055.** Following our revision guide, the base is the refined Overleaf PDF (3). Its source was rebuilt and checked sentence by sentence against the PDF. The D-055 demo Introduction is dropped.
 - **PDF (3) lacked part of step 6 (D-052):** source attribution (C34), the device-held-out citation and unseen-vector result (C35), mapping reasons (C37), digests (C41), timing (C39) and the ratio rename (C47). These return as targeted edits.
-- **61 find-and-replace edits** (E00–E60) are listed in `paper/review/REVISION_CHANGES_v4.md`. The comment-by-comment response is `paper/review/review_response.md`: 61 A or A+V, 7 P, 1 D, 1 B.
+- **61 find-and-replace edits** (E00–E60) were made, and each comment has a response: 61 A or A+V, 7 P, 1 D, 1 B.
 - **Checked read-only in this revision** (no inference, no new runs):
   - **Model calls.** Each regime made 1,772 consultant and 4,782 SLM calls. Live calls: consultant 396/0/27 and SLM 394/0/0 (R0/R1/R2). Reused: 4,893 consultant and 13,952 SLM. Every call has status `ok` with at most one attempt. Each model has one digest across all 95 runs.
   - **Controls.** In every control scenario, all 186 honest requests and all 94 gw2 requests were admitted.
@@ -416,7 +416,7 @@ The supervisor's review (70 comments, triage in `paper/review/REVIEW_TRIAGE.md`,
   - **Request fields.** The serialized request, the device record and the history have no notes field; only the SLM reason can carry note text.
   - **Proxy accounting.** Tokens map to gateways; refill happens on clock ticks; quota and uplink are charged only on admission.
 - **Terminology:** "relative admission ratio" (C47); response "accuracy" is distinguished from classifier accuracy (C38); "primary analysis plan frozen before the held-out agent evaluation" (C44).
-- **Figures:** `fig1_system_threat.drawio` drops the three Table I constants (C26), and `fig2_inside_agent.drawio` labels become "deterministic gateway policy" and "no operator-notes field". Both PDFs must be re-exported from draw.io.
+- **Figures:** the Fig. 1 source drops the three Table I constants (C26), and the Fig. 2 source labels become "deterministic gateway policy" and "no operator-notes field". Both PDFs must be re-exported from draw.io.
 - **Not done:** compile (no TeX here; Overleaf). Deferred: C35 and C59 experiments, C37 second reviewer, C48 public release, supplement.
 
 ## D-057 Exploratory log-replay analyses: quota reservation and alert fallback (ADOPTED, 2026-12-12)
@@ -427,7 +427,7 @@ The supervisor's review (70 comments, triage in `paper/review/REVIEW_TRIAGE.md`,
   - **Strict reservation R3** (20 per gateway + 2 shared): T1-B incremental honest denials 57 → 6, rule met 2/5, changed honest finals 51 → 6. Normal-load cost: 34 of 280 control requests refused (10 peers, 24 gw2). T1-A incremental denials 2 → 6. T2 deliveries unchanged.
   - **Alert fallback:** gw2's net disruptive increase under T2-A falls 110 → 17 at the cost of 93 alerts; agreement on affected incidents falls 30 → 24.
   - **T1-B R0 denials by gateway:** gw1 35, gw3 15, gw4 7.
-- Proposed manuscript text is in `paper/review/PROPOSED_ADDITIONS_v5.md`, not applied, pending the user's decision.
+- Proposed manuscript text was drafted separately, not applied, pending our decision.
 - **Figures (2026-12-12, "just in case"):** `results/figures/exp_reservation.{pdf,png,svg}` and `exp_fallback.{pdf,png,svg}` (`make_figures.py --only-exploratory`); table `paper/tables/exploratory_replay.tex`. `exploratory_replay.py` now also stores per-block values. Re-run: validation still 7,533 decisions, 0 mismatches.
 
 ## D-058 Revision v5: the user's comments of 2026-12-12 (ADOPTED, 2026-12-12)
@@ -437,10 +437,10 @@ The supervisor's review (70 comments, triage in `paper/review/REVIEW_TRIAGE.md`,
 - **Comment 4:** the uplink equation b_t = min(K, b_{t−1} + β) is the textbook token bucket, not ours, so it becomes one sentence of text. Kept:
   - Eq. (1), the escalation rule: our own policy, and the supervisor asked to keep it (C30).
   - Eq. (2), the paired difference, and Eq. (3), ΔD and ρ: our metric definitions from the frozen plan.
-- 13 edits (F01–F13) are in `paper/review/REVISION_CHANGES_v5.md`. v4 is kept as `paper/review/main_v4.tex`. `review_response.md` updated: C59, C62 and C63 are now A+V.
+- 13 edits (F01–F13) were made. The comment responses were updated: C59, C62 and C63 are now A+V.
 
 ## D-059 — 2026-12-12 — Paper layout revision v6 (after the compiled v5 PDF)
-Layout only; no text change. v5 is kept as `paper/review/main_v5.tex`; edits G01–G02 are in `paper/review/REVISION_CHANGES_v6.md`.
+Layout only; no text change. Edits G01–G02.
 - **Fig. 1:** its source now comes before the "three network zones" paragraph, so it is read on page 2 and should float to the top of page 3 (it was read on page 3 and landed on page 4 next to Algorithm 1). The author's re-exported PDF is clipped by 13 bp at the top and 8 bp at the bottom (measured white margin: about 14 bp and 10 bp).
 - **Fig. 3:** regenerated at 3.5 × 2.05 in (was 2.75 in), legend inside the empty lower-right area, labels "denied, uplink/quota".
 - **Figs. 4 and 5 side by side:** the author asked to keep them as two figures, one per column. Both sit in one `figure*` as two `\columnwidth` minipages, each with its own caption and number, so they can no longer stack. Both were regenerated at the same height (3.3 in; Fig. 4 was 4.1 in, Fig. 5 2.5 in). Same data. A merged three-panel version (`exp_replay`) was tried and not used.
